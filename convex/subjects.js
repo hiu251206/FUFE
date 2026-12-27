@@ -1,0 +1,85 @@
+import { query, mutation } from "./_generated/server";
+import { v } from "convex/values";
+
+export const list = query({
+  args: {},
+  handler: async (ctx) => {
+    return await ctx.db
+      .query("subjects")
+      .withIndex("by_order")
+      .order("asc")
+      .collect();
+  },
+});
+
+export const create = mutation({
+  args: {
+    name: v.string(),
+    code: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    const trimmed = args.name.trim();
+    if (!trimmed) {
+      throw new Error("Tên môn học không được để trống.");
+    }
+    const trimmedCode = args.code?.trim().toUpperCase() || "";
+
+    const existing = await ctx.db
+      .query("subjects")
+      .withIndex("by_order")
+      .collect();
+
+    const maxOrder = existing.reduce((max, s) => Math.max(max, s.order ?? 0), 0);
+    const slugBase = trimmed
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    const slug = `${slugBase || "subject"}-${Date.now()}`;
+
+    return await ctx.db.insert("subjects", {
+      slug,
+      name: trimmed,
+      ...(trimmedCode ? { code: trimmedCode } : {}),
+      order: maxOrder + 1,
+    });
+  },
+});
+
+export const update = mutation({
+  args: {
+    id: v.id("subjects"),
+    name: v.string(),
+    code: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    const trimmed = args.name.trim();
+    if (!trimmed) {
+      throw new Error("Tên môn học không được để trống.");
+    }
+    const trimmedCode = args.code?.trim().toUpperCase() || "";
+    await ctx.db.patch(args.id, {
+      name: trimmed,
+      code: trimmedCode || undefined,
+    });
+    return args.id;
+  },
+});
+
+export const remove = mutation({
+  args: {
+    id: v.id("subjects"),
+  },
+  handler: async (ctx, args) => {
+    const questions = await ctx.db
+      .query("questions")
+      .withIndex("by_subject", (q) => q.eq("subjectId", args.id))
+      .collect();
+
+    for (const q of questions) {
+      await ctx.db.delete(q._id);
+    }
+
+    await ctx.db.delete(args.id);
+    return { deletedQuestions: questions.length };
+  },
+});

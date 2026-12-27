@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { useSubject } from '../contexts/SubjectContext';
+import QuestionCard from '../components/exam/QuestionCard';
+import ResultScreen from '../components/exam/ResultScreen';
+
+export default function UntimedPractice() {
+  const navigate = useNavigate();
+  const { questions: questionsData, loading } = useSubject();
+  const [userAnswers, setUserAnswers] = useState({});
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleAnswerChange = (index, answers) => {
+    setUserAnswers((prev) => ({ ...prev, [index]: answers }));
+  };
+
+  if (loading) {
+    return <div className="text-center">Đang tải câu hỏi...</div>;
+  }
+
+  if (!questionsData || questionsData.length === 0) {
+    return <div className="text-center">Không có dữ liệu câu hỏi cho môn học này.</div>;
+  }
+
+  const answeredCount = Object.keys(userAnswers).filter((k) => userAnswers[k].length > 0).length;
+  const isAllAnswered = answeredCount === questionsData.length;
+
+  const handleSubmit = () => {
+    if (!isAllAnswered) {
+      alert('Bạn phải trả lời tất cả các câu hỏi mới được xem kết quả!');
+      return;
+    }
+    setIsSubmitted(true);
+    window.scrollTo(0, 0);
+  };
+
+  if (isSubmitted) {
+    return (
+      <ResultScreen
+        questions={questionsData}
+        userAnswers={userAnswers}
+        onRetry={() => {
+          setUserAnswers({});
+          setIsSubmitted(false);
+        }}
+        onBackToHome={() => navigate('/')}
+      />
+    );
+  }
+
+  return (
+    <div>
+      <div className="flex-between mb-4 sticky-bar">
+        <button className="btn btn-secondary" onClick={() => navigate('/')}>
+          <ArrowLeft size={20} /> Quay lại
+        </button>
+
+        <span className="count-pill" style={{ fontSize: '0.98rem', padding: '0.35rem 1rem' }}>
+          Đã làm: {answeredCount} / {questionsData.length}
+        </span>
+
+        <button className="btn" onClick={handleSubmit} disabled={!isAllAnswered}>
+          Nộp Bài
+        </button>
+      </div>
+
+      <div style={{ marginBottom: '2rem' }}>
+        {questionsData.map((q, index) => (
+          <QuestionCard
+            key={q._id || q.id}
+            question={q}
+            index={index}
+            userAnswers={userAnswers[index] || []}
+            onAnswerChange={(ans) => handleAnswerChange(index, ans)}
+            showFeedback={false}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

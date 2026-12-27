@@ -1,0 +1,1377 @@
+[
+    {
+        "id": 1,
+        "text": "Which of the following statements about funded research programs are appropriate?",
+        "options": [
+            "A. A bottom-up research program only supports research that is motivated by current, practical needs of industry.",
+            "B. A top-down research program gives researchers maximum freedom in selecting research topics.",
+            "C. A bottom-up research program allows researchers to select any possible research topic, and proposals are selected for funding only based on their originality, significance, and rigor.",
+            "D. A top-down research program defines precisely the research topics that can be funded and should be addressed by applicants.",
+            "E. A top-down research program only funds research that aims at an empirical evaluation in a practical setting of previously achieved theoretical results."
+        ],
+        "correctAnswers": [
+            "C",
+            "D"
+        ],
+        "explanation": "Bottom-up cho phép nhà nghiên cứu đề xuất chủ đề. Top-down xác định trước chủ đề hoặc ưu tiên tài trợ."
+    },
+    {
+        "id": 2,
+        "text": "Which of the following statements correctly describe soundness and completeness of a theory? (choose two answers)",
+        "options": [
+            "A. Ideally, a theory should be both sound and complete.",
+            "B. A theory for a given phenomenon is complete if all its predictions are possible manifestations of the phenomenon.",
+            "C. A theory for a given phenomenon is sound if all its predictions are possible manifestations of the phenomenon.",
+            "D. A complete theory for a given phenomenon can predict impossible manifestations.",
+            "E. A theory for a given phenomenon is complete if it predicts all the possible manifestations."
+        ],
+        "correctAnswers": [
+            "C",
+            "E"
+        ],
+        "explanation": "Soundness loại các dự đoán không hợp lệ. Completeness đòi hỏi bao quát mọi trường hợp hợp lệ. A là nhận xét chung, còn C và E nêu định nghĩa."
+    },
+    {
+        "id": 3,
+        "text": "Consider an algorithm that is supposed to find all possible occurrences in a text of person's names. (select 02 correct answers)",
+        "options": [
+            "A. The algorithm finds a name that is not a person's name. This is a false negative.",
+            "B. The algorithm does not find the occurrence of certain person's names. This is a false positive.",
+            "C. The algorithm may both find a name that is not a person's name and may fail to find the occurrence of certain person's names. In this case the algorithm is simply an unacceptable approximation.",
+            "D. The algorithm may find a name that is not a person's name and may fail to find the occurrence of certain person's names. In this case the algorithm can generate both false positives and false negatives.",
+            "E. The algorithm finds a name that is not a person's name. This is a false positive."
+        ],
+        "correctAnswers": [
+            "D",
+            "E"
+        ],
+        "explanation": "Gắn nhầm một tên thành tên người là false positive. Bỏ sót tên người là false negative. Cả hai lỗi có thể cùng xảy ra."
+    },
+    {
+        "id": 4,
+        "text": "This question is about rigor. When can a research result be defined as rigorous?",
+        "options": [
+            "A. The research result is of theoretical nature.",
+            "B. The research result is a new artifact, whose design and validation are clearly and thoroughly described.",
+            "C. The research result solves an open problem that has been studied for many years.",
+            "D. The research result is properly formalized in mathematical form, and definitions and proofs are described clearly, correctly, and elegantly.",
+            "E. The research result may be used by other researchers to advance their own research."
+        ],
+        "correctAnswers": [
+            "B",
+            "D"
+        ],
+        "explanation": "Thiết kế và kiểm định minh bạch thể hiện rigor thực nghiệm. Định nghĩa và chứng minh rõ thể hiện rigor lý thuyết (từ khóa: clearly, correctly, thoroughly, ...)."
+    },
+    {
+        "id": 5,
+        "text": "Consider the following statements about precision and recall of an algorithm. Which are correct? (Select all that apply)",
+        "options": [
+            "A. Either precision or recall must be equal to one for an approximate algorithm to be acceptable.",
+            "B. Precision and recall are equal to one for algorithms computing exact solutions.",
+            "C. Precision is less than one for algorithms that compute false positives.",
+            "D. If we are given two approximate algorithms for the same problem, they can differ in precision and recall.",
+            "E. Recall is less than one for algorithms that produce false negatives."
+        ],
+        "correctAnswers": [
+            "B",
+            "C",
+            "E"
+        ],
+        "explanation": "B. Thuật toán tìm đúng và đủ kết quả nên cả precision và recall đều bằng 1. C. Có kết quả bị đánh dấu nhầm (false positive) nên precision nhỏ hơn 1. E. Có kết quả đúng bị bỏ sót (false negative) nên recall nhỏ hơn 1."
+    },
+    {
+        "id": 6,
+        "text": "Deduction vs induction. Select 3 correct statements:",
+        "options": [
+            "A. In deductive inference, the consequences of true premises must be further validated by experiments before they can be accepted as a truth.",
+            "B. Modus ponens is a typical deductive inference rule.",
+            "C. In deductive inference, the consequences are guaranteed to be true if premises are true.",
+            "D. Deductive inferences can be used to generate predictions from a given theory.",
+            "E. Inductive inferences always lead to necessary conclusions."
+        ],
+        "correctAnswers": [
+            "B",
+            "C",
+            "D"
+        ],
+        "explanation": "Lý thuyết: Deduction (suy diễn) đi từ quy luật/lý thuyết chung xuống trường hợp cụ thể, đảm bảo kết luận chắc chắn đúng nếu tiền đề đúng và lập luận hợp lệ; Induction (quy nạp) đi từ quan sát/dữ liệu riêng lẻ khái quát thành quy luật chung, mang tính xác suất chứ không bảo đảm tuyệt đối. B đúng vì Modus ponens (nếu P thì Q, biết P đúng suy ra Q đúng) là quy tắc suy diễn tiêu biểu. C đúng vì trong suy diễn, nếu tiền đề đúng và suy luận đúng quy tắc thì kết luận chắc chắn 100% đúng. D đúng vì suy diễn dùng để rút ra các dự đoán cụ thể từ một lý thuyết cho sẵn. A sai vì kết luận suy diễn đã được bảo chứng đúng bằng logic nên không cần làm thêm thí nghiệm kiểm chứng. E sai vì quy nạp khái quát từ các quan sát riêng lẻ nên không bao giờ đảm bảo kết luận tất yếu 100%."
+    },
+    {
+        "id": 7,
+        "text": "Soundness vs. completeness of a theory of a certain phenomenon.",
+        "options": [
+            "A. Ideally, a theory should be both sound and complete.",
+            "B. A theory for a given phenomenon is complete if all its predictions are possible manifestations of the phenomenon.",
+            "C. A theory for a given phenomenon is sound if all its predictions are possible manifestations of the phenomenon.",
+            "D. A complete theory for a given phenomenon can predict impossible manifestations.",
+            "E. A theory for a given phenomenon is complete if it predicts all the possible manifestations."
+        ],
+        "correctAnswers": [
+            "C",
+            "E"
+        ],
+        "explanation": "Soundness loại các dự đoán không hợp lệ. Completeness đòi hỏi bao quát mọi trường hợp hợp lệ. A là nhận xét chung, còn C và E nêu định nghĩa."
+    },
+    {
+        "id": 8,
+        "text": "Audit services focus on the verification of product movement by investigating physical records or performing inventory analysis. Such data are used to measure sales and assess market share and track the performance of new products or services.",
+        "options": [
+            "A. True",
+            "B. False"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Audit services đối chiếu hồ sơ và tồn kho để xác minh luân chuyển sản phẩm và theo dõi doanh số."
+    },
+    {
+        "id": 9,
+        "text": "In exponential discriminative snowball sampling, the market researcher screens very carefully the individuals before accepting them in the final sample.",
+        "options": [
+            "A. True",
+            "B. False"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Trong lấy mẫu quả cầu tuyết có sàng lọc, người nghiên cứu xét từng ứng viên trước khi đưa họ vào mẫu."
+    },
+    {
+        "id": 10,
+        "text": "\"Non-respondents may be different from respondents in terms of certain demographics such as demographics, personality, and perceptions. In case that the non-respondents differ significantly from respondents, it means that the sample is significantly biased. Increased response rates usually imply lower rates of non-response bias.\" Is the above statement true or false?",
+        "options": [
+            "A. True",
+            "B. False"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Sai lệch không phản hồi phát sinh khi người không trả lời khác người trả lời ở các đặc điểm liên quan. Tỷ lệ trả lời cao vẫn có thể đi kèm sai lệch."
+    },
+    {
+        "id": 11,
+        "text": "\"Survey questionnaires can be administered through the use of different modes. Those being, telephone interviews, personal interviews, mail interviews, and online interviews.\" Is the above statement true or false?",
+        "options": [
+            "A. True",
+            "B. False"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Bảng câu hỏi khảo sát có thể được triển khai bằng nhiều cách. Người khảo sát có thể hỏi trực tiếp hoặc qua điện thoại, hoặc gửi bảng câu hỏi qua bưu điện hay trực tuyến để người tham gia tự điền."
+    },
+    {
+        "id": 12,
+        "text": "Survey questionnaires can be administered through the use of different modes. Those being, telephone interviews, personal interviews, mail interviews, and online interviews.",
+        "options": [
+            "A. True",
+            "B. False"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Bảng câu hỏi khảo sát có thể được triển khai bằng nhiều cách. Người khảo sát có thể hỏi trực tiếp hoặc qua điện thoại, hoặc gửi bảng câu hỏi qua bưu điện hay trực tuyến để người tham gia tự điền."
+    },
+    {
+        "id": 13,
+        "text": "Qualitative research is popular in market research due to the fact that there is no better way to understand the in-depth motivations and feelings of consumers.",
+        "options": [
+            "A. True",
+            "B. False"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Nghiên cứu định tính phù hợp khi muốn khám phá động cơ và cảm xúc theo chiều sâu. Ưu thế phụ thuộc câu hỏi nghiên cứu."
+    },
+    {
+        "id": 14,
+        "text": "Response rates can be increased through the adoption of ______ to research participants.",
+        "options": [
+            "A. Questionnaires",
+            "B. Incentives",
+            "C. Promises",
+            "D. Suggestions"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Tỷ lệ phản hồi có thể tăng qua việc áp dụng phần thưởng/khuyến khích (incentives) cho người tham gia nghiên cứu."
+    },
+    {
+        "id": 15,
+        "text": "\"Audit services focus on the verification of product movement by investigating physical records or performing inventory analysis. Such data are used to measure sales and assess market share and track the performance of new products or services.\" Is the above statement true or false?",
+        "options": [
+            "A. True",
+            "B. False"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Audit services đối chiếu hồ sơ và tồn kho để xác minh luân chuyển sản phẩm và theo dõi doanh số."
+    },
+    {
+        "id": 16,
+        "text": "In-depth interviews can reveal hidden motivations and are considered one of the most popular data collection approaches in qualitative research.",
+        "options": [
+            "A. True",
+            "B. False"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Phỏng vấn sâu giúp khám phá trải nghiệm, cảm xúc và động cơ khó thu được từ câu hỏi đóng."
+    },
+    {
+        "id": 17,
+        "text": "The combination of survey data and databases helps the organization identify the nature and scope of different customer segments, understand the nature of the factors that influence the needs of customer groups, and reflect on best practices regarding target market decisions.",
+        "options": [
+            "A. True",
+            "B. False"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Kết hợp khảo sát và dữ liệu sẵn có giúp đối chiếu và hiểu rõ các phân khúc khách hàng."
+    },
+    {
+        "id": 18,
+        "text": "The individual one-to-one interaction offers the interviewee the opportunity to be the focus of attention and to feel that their feelings and point of view are important and they are really important for the research project.",
+        "options": [
+            "A. True",
+            "B. False"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Trao đổi một đối một tập trung vào trải nghiệm của người được phỏng vấn và cho phép hỏi sâu."
+    },
+    {
+        "id": 19,
+        "text": "Is this word appropriate for an academic essay? increase",
+        "options": [
+            "A. Yes",
+            "B. No"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "\"Increase\" là động từ hoặc danh từ trung tính, phù hợp văn phong học thuật."
+    },
+    {
+        "id": 20,
+        "text": "Is this phrase appropriate for an academic essay? drunk as a skunk",
+        "options": [
+            "A. No",
+            "B. Yes"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Đáp án A. \"Drunk as a skunk\" là thành ngữ thân mật. Khi cần, dùng diễn đạt trực tiếp như \"heavily intoxicated\"."
+    },
+    {
+        "id": 21,
+        "text": "Is this word appropriate for an academic essay? y'all",
+        "options": [
+            "A. Yes",
+            "B. No"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "\"Y'all\" là đại từ khẩu ngữ. Trong bài học thuật có thể viết rõ đối tượng thay vì dùng dạng rút gọn này."
+    },
+    {
+        "id": 22,
+        "text": "______ focus on electronic devices which automatically record behavior and are supplemented by a diary. Such data are used for creating media programs on air time and developing viewer profiles.",
+        "options": [
+            "A. Diary media panels",
+            "B. Focus groups",
+            "C. Interviews",
+            "D. Discussions"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Diary media panels theo dõi hành vi xem hoặc nghe qua thiết bị ghi nhận kết hợp nhật ký. (từ khóa: diary)."
+    },
+    {
+        "id": 23,
+        "text": "______ sampling is considered as a two-stage restricted judgemental sampling which is adopted extensively in street interviewing.",
+        "options": [
+            "A. Random",
+            "B. Convenience",
+            "C. Quota",
+            "D. Probability"
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Quota sampling đặt chỉ tiêu cho từng nhóm rồi tuyển đủ số lượng theo chỉ tiêu."
+    },
+    {
+        "id": 24,
+        "text": "______ scale is a comparative scale in which key informants are requested to assign a constant sum of units such as points, euros, or dollars among a set of stimulus objects regarding some criterion.",
+        "options": [
+            "A. Ordinal",
+            "B. Nominal",
+            "C. Semantic differential",
+            "D. Likert",
+            "E. Constant sum"
+        ],
+        "correctAnswers": [
+            "E"
+        ],
+        "explanation": "Constant sum buộc người trả lời phân bổ tổng cố định, chẳng hạn 100 điểm, cho nhiều đối tượng."
+    },
+    {
+        "id": 25,
+        "text": "______ is defined as the process of identifying constructive associations, patterns, and trends emerging from accumulated amounts of collected data stored in repositories, through the adoption of pattern recognition and statistical and mathematical approaches.",
+        "options": [
+            "A. Data mining",
+            "B. Data reading",
+            "C. Data analysis",
+            "D. Data cleaning"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Data mining tìm mẫu, xu hướng và quan hệ hữu ích trong kho dữ liệu lớn."
+    },
+    {
+        "id": 26,
+        "text": "______ sampling is considered as a two-stage restricted judgemental sampling which is adopted extensively in street interviewing.",
+        "options": [
+            "A. Random",
+            "B. Convenience",
+            "C. Quota",
+            "D. Probability"
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Quota sampling đặt chỉ tiêu cho từng nhóm rồi tuyển đủ số lượng theo chỉ tiêu. Tiếp cận những người phù hợp trên đường phố cho đến khi đủ số lượng của từng nhóm."
+    },
+    {
+        "id": 27,
+        "text": "______ is defined as the process of identifying constructive associations, patterns, and trends emerging from accumulated amounts of collected data stored in repositories, through the adoption of pattern recognition and statistical and mathematical approaches.",
+        "options": [
+            "A. Data mining",
+            "B. Data reading",
+            "C. Data analysis",
+            "D. Data cleaning"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Data mining tìm mẫu, xu hướng và quan hệ hữu ích trong kho dữ liệu lớn (keyword: trends, patterns, ...)."
+    },
+    {
+        "id": 28,
+        "text": "______ scale is a scale where the numbers used to rank objects, such as numerically equal distances on the scale, demonstrate equal distances in the attribute being measured.",
+        "options": [
+            "A. Interval",
+            "B. Nominal",
+            "C. Ordinal",
+            "D. Ratio"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Interval có khoảng cách bằng nhau giữa các mức. Ratio còn yêu cầu mốc 0 có nghĩa tuyệt đối."
+    },
+    {
+        "id": 29,
+        "text": "______ scale is a comparative scale in which key informants are requested to assign a constant sum of units such as points, euros, or dollars among a set of stimulus objects regarding some criterion.",
+        "options": [
+            "A. Ordinal",
+            "B. Nominal",
+            "C. Semantic differential",
+            "D. Likert",
+            "E. Constant sum"
+        ],
+        "correctAnswers": [
+            "E"
+        ],
+        "explanation": "Constant sum buộc người trả lời phân bổ tổng cố định, chẳng hạn 100 điểm, cho nhiều đối tượng (keyword: assign sum among: chia tổng điểm cho một nhóm đối tượng)."
+    },
+    {
+        "id": 30,
+        "text": "______ is defined as the procedure of placing key informants on a continuum regarding their attitude towards a certain product or product line.",
+        "options": [
+            "A. Measuring",
+            "B. Assessing",
+            "C. Scaling",
+            "D. Reconfiguring"
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Scaling là đặt đối tượng hoặc người trả lời trên một thang đo theo mức độ của thuộc tính hoặc thái độ (attitude)."
+    },
+    {
+        "id": 31,
+        "text": "______ refer to organizations which gather and sell pools of data and information which are developed to address information requirements and needs.",
+        "options": [
+            "A. Data",
+            "B. Texts",
+            "C. Syndicated sources",
+            "D. Analyses"
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Syndicated sources thu thập và bán bộ dữ liệu tiêu chuẩn cho nhiều khách hàng."
+    },
+    {
+        "id": 32,
+        "text": "______ scaling focuses on two objects which the respondents are asked to select one according to some criterion.",
+        "options": [
+            "A. Likert",
+            "B. Ordinal",
+            "C. Paired comparison",
+            "D. Nominal"
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Paired comparison yêu cầu chọn một trong hai đối tượng theo cùng một tiêu chí."
+    },
+    {
+        "id": 33,
+        "text": "An ______ scale is a ranking scale in which numbers are allocated to objects to demonstrate the degree to which objects have some attributes. It permits identifying whether an object has more or less of an attribute than another object but not how much more or less. An example of such a scale is the ranking of service quality offered by a number of banks.",
+        "options": [
+            "A. Ordinal",
+            "B. Ratio",
+            "C. Interval",
+            "D. Nominal"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Ordinal cho biết thứ hạng nhưng không xác định khoảng cách giữa các hạng (not how much more or less)."
+    },
+    {
+        "id": 34,
+        "text": "______ include(s) a collection of different and integrated databases developed in supporting decision-making and solving of problems. The data which are included can be accessed through data mining approaches.",
+        "options": [
+            "A. Datawarehouse",
+            "B. Warehouse",
+            "C. Record",
+            "D. Research document"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Data warehouse hợp nhất dữ liệu từ nhiều nguồn khác nhau (different database) để hỗ trợ phân tích và ra quyết định."
+    },
+    {
+        "id": 35,
+        "text": "An ______ scale is a ranking scale in which numbers are allocated to objects to demonstrate the degree to which objects have some attributes. It permits identifying whether an object has more or less of an attribute than another object but not how much more or less. An example of such a scale is the ranking of service quality offered by a number of banks.",
+        "options": [
+            "A. Ordinal",
+            "B. Ratio",
+            "C. Interval",
+            "D. Nominal"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Ordinal cho biết thứ hạng nhưng không xác định khoảng cách giữa các hạng (not how much more or less)."
+    },
+    {
+        "id": 36,
+        "text": "A ______ scale is a figurative labeling scheme in which numbers serve as labels or tags in order to identify and classify objects.",
+        "options": [
+            "A. Nominal",
+            "B. Ordinal",
+            "C. Ratio",
+            "D. Interval"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Nominal dùng số hoặc ký hiệu làm nhãn phân loại. Nhãn không thể hiện thứ hạng."
+    },
+    {
+        "id": 37,
+        "text": "A well-developed research instrument can enhance the response rate and reduce ______ to participate in the research study.",
+        "options": [
+            "A. Refusals",
+            "B. Willingness",
+            "C. Follow-ups",
+            "D. Suggestions"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Công cụ rõ, dễ trả lời có thể tăng tỷ lệ tham gia và giảm số người từ chối."
+    },
+    {
+        "id": 38,
+        "text": "A/An ______ scale is a figurative labeling scheme in which numbers serve as labels or tags in order to identify and classify objects.",
+        "options": [
+            "A. Nominal",
+            "B. Ordinal",
+            "C. Ratio",
+            "D. Interval"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Nominal dùng số hoặc ký hiệu làm nhãn phân loại. Nhãn không thể hiện thứ hạng."
+    },
+    {
+        "id": 39,
+        "text": "Gathered market research data should be integrated with other research data coming from both ______ and external sources to make the most of their use and to make more confident strategic decision-making.",
+        "options": [
+            "A. Internal",
+            "B. External",
+            "C. Mixed",
+            "D. Experimental"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Ghép dữ liệu nội bộ và bên ngoài tạo cơ sở quyết định đầy đủ hơn."
+    },
+    {
+        "id": 40,
+        "text": "Non-comparative scaling techniques include the semantic differential scale, the stapel scale, and the ______ scale.",
+        "options": [
+            "A. Q-sort",
+            "B. Rank order",
+            "C. Paired comparison",
+            "D. Likert",
+            "E. Constant sum"
+        ],
+        "correctAnswers": [
+            "D"
+        ],
+        "explanation": "Câu hỏi yêu cầu chọn một thang đo không so sánh (non-comparative scale), cùng nhóm với semantic differential và Stapel. Với nhóm thang đo này, người trả lời đánh giá từng đối tượng hoặc phát biểu theo một thang điểm cho sẵn."
+    },
+    {
+        "id": 41,
+        "text": "In structured data collection a formal research instrument is developed and the different questions are offered in a ______ order.",
+        "options": [
+            "A. Pre-arranged",
+            "B. Random"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Thu thập có cấu trúc dùng công cụ và thứ tự câu hỏi được chuẩn bị trước. (từ khóa: formal research, is developed)."
+    },
+    {
+        "id": 42,
+        "text": "In an action research project during the ______ stage the plans are implemented and interventions are made collaboratively between the researcher and the research participants.",
+        "options": [
+            "A. Observe",
+            "B. Reflect",
+            "C. Plan",
+            "D. Pre-step",
+            "E. Act"
+        ],
+        "correctAnswers": [
+            "E"
+        ],
+        "explanation": "Act là giai đoạn triển khai kế hoạch và thực hiện can thiệp trong chu trình nghiên cứu hành động (implement, hợp tác giữa nhà nghiên cứu và đối tượng tham gia nghiên cứu)."
+    },
+    {
+        "id": 43,
+        "text": "In a survey questionnaire, the vast majority of questions are ______ responses that require the respondent to select the answer from a prearranged set of responses.",
+        "options": [
+            "A. Fixed",
+            "B. Obscure",
+            "C. Easy",
+            "D. Obvious"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Fixed responses giới hạn câu trả lời trong tập lựa chọn đã cho (select answer from a prearranged set of responses)."
+    },
+    {
+        "id": 44,
+        "text": "In a ______ scale, a single adjective (e.g., user-friendly, high quality) is located in the center of the scale, which usually is a 10-point scale that ranges from +5 to -5. The approach is designed to operationalize the direction and the intensity of the attitudes at the same time.",
+        "options": [
+            "A. Likert",
+            "B. Stapel",
+            "C. Ordinal",
+            "D. Nominal"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Stapel dùng một tính từ với thang số âm và dương, thường từ -5 đến +5, không có 0. (từ khóa: adjective, +5 to -5)."
+    },
+    {
+        "id": 45,
+        "text": "In a collective case study or ______ case study the issue to be investigated is selected but the researcher chooses a number of case studies to depict the issue. Such an action helps to investigate different aspects of the issue under investigation.",
+        "options": [
+            "A. Random",
+            "B. Multiple",
+            "C. Experimental",
+            "D. Attitudinal"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Collective hay multiple case study dùng nhiều trường hợp để soi sáng các khía cạnh của cùng một vấn đề (collective = multiple)."
+    },
+    {
+        "id": 46,
+        "text": "In an action research project during the ______ stage the plans are implemented and interventions are made collaboratively between the researcher and the research participants.",
+        "options": [
+            "A. Observe",
+            "B. Reflect",
+            "C. Plan",
+            "D. Pre-step",
+            "E. Act"
+        ],
+        "correctAnswers": [
+            "E"
+        ],
+        "explanation": "Act là giai đoạn triển khai kế hoạch và thực hiện can thiệp trong chu trình nghiên cứu hành động (implement, hợp tác giữa nhà nghiên cứu và đối tượng tham gia nghiên cứu)."
+    },
+    {
+        "id": 47,
+        "text": "In ______ scale, a single adjective (e.g., user-friendly, high quality) is located in the center of the scale, which usually is a 10-point scale that ranges from +5 to -5. The approach is designed to operationalize the direction and the intensity of the attitudes at the same time.",
+        "options": [
+            "A. Likert",
+            "B. Stapel",
+            "C. Ordinal",
+            "D. Nominal"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Stapel dùng một tính từ với thang số âm và dương, thường từ -5 đến +5, không có 0. (từ khóa: adjective, +5 to -5)."
+    },
+    {
+        "id": 48,
+        "text": "In a survey questionnaire, the vast majority of questions are ______ responses that require the respondent to select the answer from a prearranged set of responses.",
+        "options": [
+            "A. Fixed",
+            "B. Obscure",
+            "C. Easy",
+            "D. Obvious"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Thu thập có cấu trúc dùng công cụ và thứ tự câu hỏi được chuẩn bị trước nên phản hồi sẽ là phản hồi cố định (fixed responses). (từ khóa: formal research, is developed)."
+    },
+    {
+        "id": 49,
+        "text": "The success of an in-depth interview depends on the ______ of the interviewer.",
+        "options": [
+            "A. Skills",
+            "B. Accent",
+            "C. Questions",
+            "D. Charisma"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Thành công của phỏng vấn sâu phụ thuộc vào kỹ năng của người phỏng vấn."
+    },
+    {
+        "id": 50,
+        "text": "The ______ scale consists of a number of statements that communicate a favorable or unfavorable attitude toward the concept under investigation.",
+        "options": [
+            "A. Stapel",
+            "B. Semantic differential",
+            "C. Ordinal",
+            "D. Likert"
+        ],
+        "correctAnswers": [
+            "D"
+        ],
+        "explanation": "Likert dùng tập phát biểu và cho người trả lời thể hiện mức đồng ý hoặc không đồng ý (a favorable or unfavorable ...)."
+    },
+    {
+        "id": 51,
+        "text": "The in-depth ______ does not have the restrictions of a group process and in this vein, new streams of ______ and questioning can be developed at any time.",
+        "options": [
+            "A. Participants",
+            "B. Advice",
+            "C. Questionnaires",
+            "D. Interviews"
+        ],
+        "correctAnswers": [
+            "D"
+        ],
+        "explanation": "Phỏng vấn sâu một đối một linh hoạt hơn thảo luận nhóm. D khớp chỗ trống đầu, còn đề hiển thị hai chỗ trống nhưng chỉ cho chọn một từ."
+    },
+    {
+        "id": 52,
+        "text": "The development of a ______ scale commences with a concept that should be rated, such as the image of a brand or the quality of a service. The market researcher chooses opposite pairs of words or phrases (for instance, reliable (1) to unreliable (7)), which could be used to capture the concept on a scale, which is usually anchored from 1 to 7.",
+        "options": [
+            "A. Nominal",
+            "B. Semantic differential",
+            "C. Ordinal",
+            "D. Likert"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Semantic differential đặt hai tính từ đối nghĩa ở hai đầu thang, như reliable và unreliable (từ khóa: opposite pairs of words, from 1 to 7)."
+    },
+    {
+        "id": 53,
+        "text": "The ______ scale consists of a number of statements that communicate a favorable or unfavorable attitude toward the concept under investigation.",
+        "options": [
+            "A. Stapel",
+            "B. Semantic differential",
+            "C. Ordinal",
+            "D. Likert"
+        ],
+        "correctAnswers": [
+            "D"
+        ],
+        "explanation": "Likert dùng tập phát biểu và cho người trả lời thể hiện mức đồng ý hoặc không đồng ý (a favorable or unfavorable ...)."
+    },
+    {
+        "id": 54,
+        "text": "The budget scheduled for research should be considered and, in this vein, if there are limited research resources, more cost-efficient ways of collecting data should be considered, including ______ data collection approaches. Right market research data assist companies in better connecting with their customers and attracting new customers.",
+        "options": [
+            "A. Internal",
+            "B. External",
+            "C. Automated",
+            "D. Manual"
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Từ khóa là limited research resources (nguồn lực nghiên cứu hạn chế) và more cost-efficient ways (cách tiết kiệm chi phí hơn). Câu hỏi muốn tìm cách thu thập dữ liệu giúp giảm công sức và chi phí khi nguồn lực có hạn => automated."
+    },
+    {
+        "id": 55,
+        "text": "The design of a qualitative study commences with broad ______ regarding the qualitative ______ and the theoretical lens which shape and direct the study.",
+        "options": [
+            "A. Assumptions. Inquiry",
+            "B. Inspirations. Assumptions",
+            "C. Dreams. Assumptions",
+            "D. Details. Structure"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Thiết kế định tính khởi đầu từ các giả định và lăng kính lý thuyết định hướng quá trình tìm hiểu (theoretical lens)."
+    },
+    {
+        "id": 56,
+        "text": "The budget scheduled for research should be considered and, in this vein, if there are limited research resources, more cost-efficient ways of collecting data should be considered, including ______ data collection approaches. Right market research data assist companies in better connecting with their customers and attracting new customers.",
+        "options": [
+            "A. Internal",
+            "B. External",
+            "C. Automated",
+            "D. Manual"
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Từ khóa là limited research resources (nguồn lực nghiên cứu hạn chế) và more cost-efficient ways (cách tiết kiệm chi phí hơn). Câu hỏi muốn tìm cách thu thập dữ liệu giúp giảm công sức và chi phí khi nguồn lực có hạn => automated."
+    },
+    {
+        "id": 57,
+        "text": "The general empirical approach in action research includes ______ that is demonstrated in activities such as attending, sensing, and imaging.",
+        "options": [
+            "A. Decision",
+            "B. Understanding",
+            "C. Judgement",
+            "D. Acting",
+            "E. Experience"
+        ],
+        "correctAnswers": [
+            "E"
+        ],
+        "explanation": "Experience (trải nghiệm). Ba từ khóa attending (chú ý), sensing (cảm nhận qua giác quan) và imaging (hình dung trong đầu) đều thuộc bước tiếp nhận thông tin qua trải nghiệm."
+    },
+    {
+        "id": 58,
+        "text": "The success of an in-depth interview depends on the ______ of the interviewer.",
+        "options": [
+            "A. Skills",
+            "B. Accent",
+            "C. Questions",
+            "D. Charisma"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Thành công của phỏng vấn sâu phụ thuộc vào kỹ năng của người phỏng vấn."
+    },
+    {
+        "id": 59,
+        "text": "The research can be classified as ______ or ______ research based upon whether the objective of the research is known to the respondents.",
+        "options": [
+            "A. Fixed or changing",
+            "B. Standardised or random",
+            "C. Structured or unstructured",
+            "D. Direct or indirect"
+        ],
+        "correctAnswers": [
+            "D"
+        ],
+        "explanation": "Phân loại direct hoặc indirect dựa vào việc người tham gia có được biết mục đích nghiên cứu hay không."
+    },
+    {
+        "id": 60,
+        "text": "The development of a ______ scale commences with a concept that should be rated, such as the image of a brand or the quality of a service. The market researcher chooses opposite pairs of words or phrases (for instance, reliable (1) to unreliable (7)), which could be used to capture the concept. As a next step, respondents rate the concept on a scale, which is usually anchored from 1 to 7.",
+        "options": [
+            "A. Nominal",
+            "B. Semantic differential",
+            "C. Ordinal",
+            "D. Likert"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Semantic differential đặt hai tính từ đối nghĩa ở hai đầu thang, như reliable và unreliable (từ khóa: opposite pairs of words, from 1 to 7)."
+    },
+    {
+        "id": 61,
+        "text": "Survey approaches are based upon the design and development of well-______ questionnaires.",
+        "options": [
+            "A. Standardised",
+            "B. Structured",
+            "C. Arranged",
+            "D. Directed"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Structured (có cấu trúc). Cụm well-structured questionnaires nghĩa là bảng câu hỏi được tổ chức rõ ràng, có trình tự hợp lý."
+    },
+    {
+        "id": 62,
+        "text": "Structured refers to the level of ______ that is used during the data collection procedure.",
+        "options": [
+            "A. Standardisation",
+            "B. Variation",
+            "C. Collaboration",
+            "D. Creativity"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Structured nói đến mức chuẩn hóa (standardisation) trong công cụ và quy trình thu thập dữ liệu."
+    },
+    {
+        "id": 63,
+        "text": "Survey approaches are based upon the design and development of well-______ questionnaires. Key informants may be asked several questions with respect to their intentions, motivations, attitudes, demographic and lifestyle characteristics among others. The questions may be asked verbally, in writing or through a remote device (e.g., laptop) and the responses may be collected through these ways.",
+        "options": [
+            "A. Standardised",
+            "B. Structured",
+            "C. Arranged",
+            "D. Directed"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Cụm well-structured questionnaires nghĩa là bảng câu hỏi có cấu trúc rõ ràng. Đoạn đầy đủ cho thấy bảng hỏi có thể bao gồm nhiều nhóm nội dung như ý định, động cơ, thái độ, đặc điểm nhân khẩu học và lối sống."
+    },
+    {
+        "id": 64,
+        "text": "Response rates can be increased through the adoption of ______ to research participants.",
+        "options": [
+            "A. Questionnaires",
+            "B. Incentives",
+            "C. Promises",
+            "D. Suggestions"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Trong khảo sát, incentives là phần thưởng hoặc quyền lợi dùng để khuyến khích người được mời dành thời gian trả lời bảng hỏi. Ví dụ, người hoàn thành khảo sát có thể nhận một voucher 30.000 đồng hoặc được tham gia bốc thăm trúng thưởng."
+    },
+    {
+        "id": 65,
+        "text": "Under the spectrum of a/an ______ case study, the researcher concentrates on an issue or concern and as a next step chooses a bounded case study to depict the case.",
+        "options": [
+            "A. Longitudinal",
+            "B. Attitudinal",
+            "C. Single instrumental",
+            "D. Random"
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Single instrumental case study dùng một trường hợp có giới hạn để làm sáng tỏ một vấn đề rộng hơn."
+    },
+    {
+        "id": 66,
+        "text": "Well-trained researchers can enhance ______ rates and increase conversion and persuasion of key informants.",
+        "options": [
+            "A. Response",
+            "B. Percentage",
+            "C. Question",
+            "D. Questionnaire"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Các nhà nghiên cứu được đào tạo bài bản (well-trained) có thể làm tăng tỷ lệ phản hồi (response rate)."
+    },
+    {
+        "id": 67,
+        "text": "The unstructured nature of the interview necessitates the researcher to have the competence in gathering and ______ the information collected.",
+        "options": [
+            "A. Writing",
+            "B. Interpreting",
+            "C. Remembering",
+            "D. Paraphrasing"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Interpreting (diễn giải). Cụm \"gathering and interpreting the information collected\" nghĩa là thu thập và diễn giải thông tin thu được."
+    },
+    {
+        "id": 68,
+        "text": "______ focuses on the assignment of numbers or other symbols to attributes of objects in concert to specific pre-specified rules.",
+        "options": [
+            "A. Measurement",
+            "B. Assessment",
+            "C. Assessment (duplicate option)",
+            "D. Scaling"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Measurement (đo lường). Từ khóa là \"assignment of numbers or other symbols\" (gán số hoặc ký hiệu) và \"pre-specified rules\" (quy tắc định trước). Trong nghiên cứu, measurement là việc gán số hoặc ký hiệu cho đặc điểm của đối tượng theo quy tắc đã định."
+    },
+    {
+        "id": 69,
+        "text": "Well-trained researchers can enhance response rates and increase ______ and persuasion of key informants.",
+        "options": [
+            "A. Refusals",
+            "B. Conversion",
+            "C. Follow-ups",
+            "D. Suggestions"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Conversion là chuyển người còn do dự hoặc đã từ chối thành người đồng ý tham gia. (Nhà nghiên cứu được đào tạo bài bản sẽ làm tăng tỷ lệ phản hồi và tỷ lệ chuyển đổi)."
+    },
+    {
+        "id": 70,
+        "text": "The reflection on the action research cycle should be evaluated in terms of ______ quality of relationships, quality of action research process and outcomes.",
+        "options": [
+            "A. Context",
+            "B. Attitude",
+            "C. Motivation",
+            "D. Beliefs",
+            "E. Perceptions"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Đánh giá một chu trình nghiên cứu hành động cần xem bối cảnh (context), quan hệ, quá trình và kết quả."
+    },
+    {
+        "id": 71,
+        "text": "Market research assists companies in moving in the right manner, and in this vein, companies can use the collected information in order to improve strategic decision-making and to improve customer ______.",
+        "options": [
+            "A. Metrics",
+            "B. Satisfaction",
+            "C. Appearance",
+            "D. Focus"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Hiểu nhu cầu khách hàng giúp cải thiện quyết định chiến lược và mức độ hài lòng."
+    },
+    {
+        "id": 72,
+        "text": "What is the first thing to do after you receive a research paper assignment?",
+        "options": [
+            "A. Think of a research question.",
+            "B. Make an outline.",
+            "C. Write the thesis statement."
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Điều đầu tiên phải làm là xác định câu hỏi nghiên cứu. Xác định câu hỏi nghiên cứu trước giúp thu hẹp phạm vi và định hướng tìm nguồn, lập dàn ý."
+    },
+    {
+        "id": 73,
+        "text": "Which of the following groups of words is definitely not on the Academic Word List?",
+        "options": [
+            "A. facilitate, prime, transit",
+            "B. crash, cop, messy",
+            "C. evolve, generate, alter",
+            "D. dynamic, prohibit, identical"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "\"Crash, cop, messy\" không thuộc nhóm từ của Academic Word List trong các lựa chọn."
+    },
+    {
+        "id": 74,
+        "text": "Which of the following groups of words is definitely not on the Academic Word List?",
+        "options": [
+            "A. error, alter, reject",
+            "B. trashy, know-it-all, grouchy",
+            "C. capable, display, incorporate",
+            "D. locate, remove, specify"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "\"Trashy, know-it-all, grouchy\" là những cách diễn đạt thân mật, không thuộc Academic Word List."
+    },
+    {
+        "id": 75,
+        "text": "Which of the following is not a reason to use a statistic in your research paper?",
+        "options": [
+            "A. to support your point",
+            "B. some subjects depend on them",
+            "C. to make your paper longer"
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Số liệu dùng để củng cố luận điểm hoặc mô tả hiện tượng. Kéo dài bài không phải mục đích dùng số liệu."
+    },
+    {
+        "id": 76,
+        "text": "Which of the following internet sites would be acceptable to use when searching for sources for a research paper?",
+        "options": [
+            "A. www.google.com",
+            "B. www.yahoo.com",
+            "C. www.bing.com",
+            "D. scholar.google.com"
+        ],
+        "correctAnswers": [
+            "D"
+        ],
+        "explanation": "Google Scholar là công cụ tìm kiếm tài liệu học thuật. Vẫn cần đánh giá từng nguồn tìm được."
+    },
+    {
+        "id": 77,
+        "text": "Which of the following is the most academic kind of source?",
+        "options": [
+            "A. popular sources",
+            "B. news sources",
+            "C. library databases"
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Trong các lựa chọn của câu hỏi này, cơ sở dữ liệu thư viện là nơi tra cứu nguồn nghiên cứu chuyên ngành có hệ thống."
+    },
+    {
+        "id": 78,
+        "text": "Which of the following is NOT a very good search term for this topic? Topic: Gun Laws",
+        "options": [
+            "A. gun restrictions",
+            "B. guns",
+            "C. gun laws in the U.S.",
+            "D. the right to own a gun"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "\"Guns\" quá rộng, dễ trả về kết quả ngoài chủ đề luật súng. Các cụm còn lại giới hạn phạm vi tìm kiếm tốt hơn."
+    },
+    {
+        "id": 79,
+        "text": "Which type of scale involves the comparison of different objects? For instance, key informants may be asked to indicate if they prefer Coca Cola or Pepsi.",
+        "options": [
+            "A. Likert",
+            "B. Semantic differential",
+            "C. Stapel",
+            "D. Nominal",
+            "E. Comparative"
+        ],
+        "correctAnswers": [
+            "E"
+        ],
+        "explanation": "Chọn giữa Coca-Cola và Pepsi là so sánh trực tiếp đối tượng, thuộc thang comparative."
+    },
+    {
+        "id": 80,
+        "text": "According to the lecture, where is the best place to look for sources for a research paper?",
+        "options": [
+            "A. library databases",
+            "B. Google Scholar",
+            "C. Google"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Trong các lựa chọn của câu hỏi này, cơ sở dữ liệu thư viện là nơi tra cứu nguồn nghiên cứu chuyên ngành có hệ thống."
+    },
+    {
+        "id": 81,
+        "text": "All of the following are questions to ask when determining the reliability of a source EXCEPT which one?",
+        "options": [
+            "A. Who wrote the source?",
+            "B. What is the date of the source?",
+            "C. What is the purpose of the source?",
+            "D. How long is the source?",
+            "E. Is the source biased?"
+        ],
+        "correctAnswers": [
+            "D"
+        ],
+        "explanation": "Độ dài không trực tiếp cho thấy một nguồn đáng tin. Nên xem tác giả, thời điểm, mục đích và thiên lệch."
+    },
+    {
+        "id": 82,
+        "text": "Most research papers share all of the following characteristics EXCEPT which one?",
+        "options": [
+            "A. They have considerable length.",
+            "B. They use sources.",
+            "C. They are complex.",
+            "D. They are worth 150 pts."
+        ],
+        "correctAnswers": [
+            "D"
+        ],
+        "explanation": "150 điểm chỉ có thể là thang điểm của một bài tập cụ thể, không phải đặc điểm chung của bài nghiên cứu."
+    },
+    {
+        "id": 83,
+        "text": "Mail diary panels refer to information that comes from households, and such information is offered for an extended period of time. In this vein, the key informants are required to record behavior as it takes place.",
+        "options": [
+            "A. Syndicated services",
+            "B. Mail diary panels",
+            "C. Industrial services",
+            "D. Audit services"
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Mail diary panels yêu cầu hộ gia đình (households) ghi lại hành vi khi nó diễn ra trong một khoảng thời gian."
+    },
+    {
+        "id": 84,
+        "text": "You are asked to review a survey paper. In which of the following dimensions you are not expecting the paper to be particularly strong? (select one)",
+        "options": [
+            "A. Originality",
+            "B. Significance",
+            "C. Rigor"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Originality (tính mới). Trong câu này, survey paper là bài tổng quan nghiên cứu. Bài tổng quan chủ yếu hệ thống hóa, so sánh và tổng hợp các nghiên cứu đã công bố, nên người phản biện ít kỳ vọng bài đưa ra dữ liệu mới hoặc kết quả thực nghiệm mới."
+    },
+    {
+        "id": 85,
+        "text": "Which of the following is not an appropriate place to use a statistic in your research paper?",
+        "options": [
+            "A. in the thesis statement",
+            "B. as one of several statistics in a statistics paragraph",
+            "C. as a detail to support your own point",
+            "D. as a hook in the introduction"
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "In the thesis statement (trong câu luận đề). Đề hỏi vị trí không phù hợp để dùng số liệu thống kê. Câu luận đề nêu luận điểm chính của bài, còn số liệu thường được triển khai ở phần thân bài để làm bằng chứng cho luận điểm đó."
+    },
+    {
+        "id": 86,
+        "text": "This question is about originality. When can a research result be defined as original?",
+        "options": [
+            "A. The research result was unexpected.",
+            "B. The research result was very hard to achieve.",
+            "C. The process through which the research led to the result is novel.",
+            "D. The research result was not known before.",
+            "E. The research result can lead to a useful product."
+        ],
+        "correctAnswers": [
+            "D"
+        ],
+        "explanation": "Originality hỏi kết quả có mới hay chưa từng được biết. Độ khó hoặc tính hữu ích là tiêu chí khác."
+    },
+    {
+        "id": 87,
+        "text": "What is an annotated bibliography?",
+        "options": [
+            "A. It is a list of articles related to your topic, and it summarizes and evaluates these.",
+            "B. It is a list of articles that you plan to read for your research.",
+            "C. It is a list of articles by one author who is an expert on your topic."
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Annotated bibliography gồm thông tin nguồn và chú giải tóm tắt, đánh giá hoặc nêu mức độ liên quan."
+    },
+    {
+        "id": 88,
+        "text": "What is a null hypothesis? Tick the correct answer.",
+        "options": [
+            "A. An obviously wrong hypothesis that does not explain a certain phenomenon.",
+            "B. Hypothesis made by an inexperienced scientist.",
+            "C. No hypothesis made.",
+            "D. Hypothesis that further experiments disprove.",
+            "E. Hypothesis framed in a negative form, which researchers try to reject to confirm a theory."
+        ],
+        "correctAnswers": [
+            "E"
+        ],
+        "explanation": "Null hypothesis ($H_0$) là giả thuyết không, thường phát biểu rằng không có sự khác biệt, mối liên hệ hoặc hiệu ứng. Nhà nghiên cứu dùng dữ liệu để xem có đủ bằng chứng bác bỏ $H_0$ hay không."
+    },
+    {
+        "id": 89,
+        "text": "What is the purpose of an annotated bibliography?",
+        "options": [
+            "A. to help you develop your research paper",
+            "B. to help you think of search terms for your research",
+            "C. to give you more work to do when you have a research assignment",
+            "D. to help you summarize and evaluate your sources"
+        ],
+        "correctAnswers": [
+            "D"
+        ],
+        "explanation": "Mục đích trực tiếp của annotated bibliography là tóm tắt và đánh giá từng nguồn."
+    },
+    {
+        "id": 90,
+        "text": "Which of the following best describes the nature of a scientific theory? (Choose one)",
+        "options": [
+            "A. Must always be described as a set of mathematical formulae.",
+            "B. Is valid if a majority vote of researchers approves it.",
+            "C. Must be stated as an absolute truth. It is guaranteed that it will never be falsified by further experiments.",
+            "D. Is guaranteed to be unfalsifiable when it is published.",
+            "E. Is valid until further findings disprove it."
+        ],
+        "correctAnswers": [
+            "E"
+        ],
+        "explanation": "Lý thuyết khoa học có thể bị bác bỏ (disprove) hoặc điều chỉnh nếu có bằng chứng mới thích hợp."
+    },
+    {
+        "id": 91,
+        "text": "Which of the following statements about research are valid?",
+        "options": [
+            "A. Research is only inspired by practical problems observed in the physical world.",
+            "B. Research has to be purely speculative, disconnected from practical concerns that would only be distractions.",
+            "C. Research may generate new knowledge. New knowledge may generate innovations that may favor progress of society.",
+            "D. Research does not require other investments than salaries for researchers.",
+            "E. Research is only a hobby of talented individuals, who can afford investing their time and effort in it."
+        ],
+        "correctAnswers": [
+            "C"
+        ],
+        "explanation": "Nghiên cứu có thể tạo kiến thức mới. Kiến thức đó có thể hỗ trợ đổi mới và tiến bộ xã hội."
+    },
+    {
+        "id": 92,
+        "text": "Which of the following would be the most effective thesis statement for a research paper?",
+        "options": [
+            "A. The tooth fairy and Santa Claus are imaginary characters for children.",
+            "B. The U.S. government should require that all companies pay men and women the same amount of money for equal work.",
+            "C. It's hotter in the oceans now than it was a few years ago, so something should be done about climate change.",
+            "D. Terrorism is really awful, so governments should prevent it."
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Câu này nêu một luận điểm rõ ràng, cụ thể và có thể tranh luận. Người viết đề xuất chính phủ Mỹ nên yêu cầu tất cả công ty trả lương như nhau cho nam và nữ khi họ làm công việc ngang nhau. Các đáp án A, C và D sai vì văn phong chưa phù hợp với bài nghiên cứu, câu không có chủ đề."
+    },
+    {
+        "id": 93,
+        "text": "Which of the following statements correctly describe soundness and completeness of a theory? (choose two answers)",
+        "options": [
+            "A. Ideally, a theory should be both sound and complete.",
+            "B. A theory for a given phenomenon is complete if all its predictions are possible manifestations of the phenomenon.",
+            "C. A theory for a given phenomenon is sound if all its predictions are possible manifestations of the phenomenon.",
+            "D. A complete theory for a given phenomenon can predict impossible manifestations.",
+            "E. A theory for a given phenomenon is complete if it predicts all the possible manifestations."
+        ],
+        "correctAnswers": [
+            "C",
+            "E"
+        ],
+        "explanation": "Soundness loại các dự đoán không hợp lệ. Completeness đòi hỏi bao quát mọi trường hợp hợp lệ. A là nhận xét chung, còn C và E nêu định nghĩa."
+    },
+    {
+        "id": 94,
+        "text": "Which of the following statements about the distinction between basic and applied research are acceptable?",
+        "options": [
+            "A. The spectrum between basic and applied research is continuous, and a researcher may engage in both kinds of research during his/her work.",
+            "B. Applied research is a less valuable (and prestigious) kind of research than basic research.",
+            "C. Basic research inevitably leads to discoveries that can then be transformed by applied research into practical industrial innovations.",
+            "D. Basic research only requires \"paper and pencil.\" No special equipment is needed.",
+            "E. Basic research is so fundamentally different from applied research that a researcher has to specialize and choose between the two upfront."
+        ],
+        "correctAnswers": [
+            "A"
+        ],
+        "explanation": "Nghiên cứu cơ bản (basic research) nhằm mở rộng hiểu biết, còn nghiên cứu ứng dụng (applied research) nhằm giải quyết vấn đề thực tiễn. Hai loại nằm trên một phổ liên tục, nên một nhà nghiên cứu có thể làm cả hai."
+    },
+    {
+        "id": 95,
+        "text": "Among the following statements, which properly describes the scientific method, originated in the 17th century by scientists like Galileo, Newton, and others.",
+        "options": [
+            "A. The method requires explaining the natural phenomenon under study avoiding the use of mathematics.",
+            "B. The method consists of observing a natural phenomenon under study, postulating a theory that explains it, and devising carefully chosen experiments to confirm or disprove the theory.",
+            "C. The method is based on validation of a theory by randomly generated experiments.",
+            "D. The method is purely theoretical, and does not require any experiments.",
+            "E. The method assures that a certain theory explaining a natural phenomenon is valid (i.e., it is an indisputable truth) after carefully chosen experiments confirm it."
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Phương pháp khoa học bắt đầu bằng việc quan sát hiện tượng (observing a natural phenomenon), sau đó đề xuất một lý thuyết để giải thích (postulating a theory) và thiết kế thí nghiệm có chủ đích để kiểm tra lý thuyết (devising carefully chosen experiments). Kết quả có thể ủng hộ lý thuyết hoặc cho thấy cần sửa đổi nó."
+    },
+    {
+        "id": 96,
+        "text": "A scientific theory ... (tick one)",
+        "options": [
+            "A. Must always be described as a set of mathematical formulae.",
+            "B. Is valid if a majority vote of researchers approves it.",
+            "C. Must be stated as an absolute truth. It is guaranteed that it will never be falsified by further experiments.",
+            "D. Is guaranteed to be unfalsifiable when it is published.",
+            "E. Is valid until further findings disprove it."
+        ],
+        "correctAnswers": [
+            "E"
+        ],
+        "explanation": "Lý thuyết khoa học có thể bị bác bỏ hoặc điều chỉnh nếu có bằng chứng mới thích hợp."
+    },
+    {
+        "id": 97,
+        "text": "This question is about significance. When can a research result be defined as significant?",
+        "options": [
+            "A. The research result was not known before.",
+            "B. The research that produced the result required very substantial funding.",
+            "C. The research result was unexpected.",
+            "D. The research result may be used by other researchers to advance their research.",
+            "E. The research result may lead to an improvement of a certain practical process, which reduces its cost and improves its performance."
+        ],
+        "correctAnswers": [
+            "D",
+            "E"
+        ],
+        "explanation": "D thể hiện đóng góp cho nghiên cứu tiếp theo. E thể hiện giá trị thực tiễn. Cả hai đều là biểu hiện của significance (tầm quan trọng)."
+    },
+    {
+        "id": 98,
+        "text": "Tick one or more of the following statements, which properly describes the scientific method, originated in the 17th century by scientists like Galileo, Newton, and others.",
+        "options": [
+            "A. The method requires explaining the natural phenomenon under study avoiding the use of mathematics.",
+            "B. The method consists of observing a natural phenomenon under study, postulating a theory that explains it, and devising carefully chosen experiments to confirm or disprove the theory.",
+            "C. The method is based on validation of a theory by randomly generated experiments.",
+            "D. The method is purely theoretical, and does not require any experiments.",
+            "E. The method assures that a certain theory explaining a natural phenomenon is valid (i.e., it is an indisputable truth) after carefully chosen experiments confirm it."
+        ],
+        "correctAnswers": [
+            "B"
+        ],
+        "explanation": "Phương pháp khoa học bắt đầu bằng việc quan sát hiện tượng (observing a natural phenomenon), sau đó đề xuất một lý thuyết để giải thích (postulating a theory) và thiết kế thí nghiệm có chủ đích để kiểm tra lý thuyết (devising carefully chosen experiments). Kết quả có thể ủng hộ lý thuyết hoặc cho thấy cần sửa đổi nó."
+    }
+]

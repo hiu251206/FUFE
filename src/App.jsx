@@ -1,0 +1,30 @@
+import { Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import StudyMode from './pages/StudyMode';
+import FixedPractice from './pages/FixedPractice';
+import UntimedPractice from './pages/UntimedPractice';
+import RandomPractice from './pages/RandomPractice';
+import AutoStudyMode from './pages/AutoStudyMode';
+import ManageQuestions from './pages/ManageQuestions';
+import KeyboardHelp from './components/common/KeyboardHelp';
+import Navbar from './components/common/Navbar';
+
+export default function App() {
+  return (
+    <>
+      <Navbar />
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/study" element={<StudyMode />} />
+          <Route path="/practice-fixed" element={<FixedPractice />} />
+          <Route path="/practice-untimed" element={<UntimedPractice />} />
+          <Route path="/practice-random" element={<RandomPractice />} />
+          <Route path="/auto-study" element={<AutoStudyMode />} />
+          <Route path="/manage-questions" element={<ManageQuestions />} />
+        </Routes>
+      </main>
+      <KeyboardHelp />
+    </>
+  );
+}
