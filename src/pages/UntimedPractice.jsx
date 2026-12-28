@@ -93,8 +93,8 @@ export default function UntimedPractice() {
               <ArrowLeft size={20} /> Quay lại
             </button>
 
-            <span className="count-pill" style={{ fontSize: '0.98rem', padding: '0.35rem 1rem' }}>
-              Đã làm: {answeredCount} / {questionsData.length}
+            <span className="count-pill" style={{ fontSize: '1rem', padding: '0.35rem 1rem' }}>
+              Luyện Không Giới Hạn
             </span>
 
             <button className="btn" onClick={handleSubmitClick}>
@@ -118,6 +118,16 @@ export default function UntimedPractice() {
                 />
               </div>
             ))}
+          </div>
+
+          <div className="text-center">
+            <button
+              className="btn"
+              onClick={handleSubmitClick}
+              style={{ fontSize: '1.2rem', padding: '1rem 3rem' }}
+            >
+              Nộp Bài
+            </button>
           </div>
         </div>
       </div>

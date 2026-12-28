@@ -25,7 +25,7 @@ export default function KeyboardHelp() {
             </div>
 
             <div className="shortcut-section">
-              <h3>1. Chế độ Học (Study Mode)</h3>
+              <h3>Chế độ Học (Study Mode)</h3>
               <ul className="shortcut-list">
                 <li>
                   <kbd>←</kbd> / <kbd>→</kbd> : Chuyển câu trước / sau
@@ -41,21 +41,6 @@ export default function KeyboardHelp() {
                 </li>
                 <li>
                   <kbd>Space</kbd> : Mở đáp án và xem giải thích ngay
-                </li>
-              </ul>
-            </div>
-
-            <div className="shortcut-section mt-4">
-              <h3>2. Học Tự Động (Auto Study Mode)</h3>
-              <ul className="shortcut-list">
-                <li>
-                  <kbd>←</kbd> / <kbd>→</kbd> : Chuyển câu trước / sau
-                </li>
-                <li>
-                  <kbd>Space</kbd> : Xem đáp án ngay (bỏ qua chờ)
-                </li>
-                <li>
-                  <kbd>Enter</kbd> : Tạm dừng / Tiếp tục đếm ngược
                 </li>
               </ul>
             </div>

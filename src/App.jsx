@@ -4,7 +4,6 @@ import StudyMode from './pages/StudyMode';
 import FixedPractice from './pages/FixedPractice';
 import UntimedPractice from './pages/UntimedPractice';
 import RandomPractice from './pages/RandomPractice';
-import AutoStudyMode from './pages/AutoStudyMode';
 import ManageQuestions from './pages/ManageQuestions';
 import ReviewMode from './pages/ReviewMode';
 import Analytics from './pages/Analytics';
@@ -22,7 +21,6 @@ export default function App() {
           <Route path="/practice-fixed" element={<FixedPractice />} />
           <Route path="/practice-untimed" element={<UntimedPractice />} />
           <Route path="/practice-random" element={<RandomPractice />} />
-          <Route path="/auto-study" element={<AutoStudyMode />} />
           <Route path="/manage-questions" element={<ManageQuestions />} />
           <Route path="/review" element={<ReviewMode />} />
           <Route path="/analytics" element={<Analytics />} />

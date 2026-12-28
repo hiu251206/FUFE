@@ -5,7 +5,6 @@ import {
   Target,
   Infinity as InfinityIcon,
   Shuffle,
-  PlayCircle,
   Database,
   NotebookPen,
   Compass,
@@ -31,11 +30,11 @@ const ALL_MODES = [
     Icon: BookOpen,
   },
   {
-    path: '/auto-study',
-    title: 'Học Tự Động (Auto Study)',
-    description: 'Tự động đếm ngược đọc đề (20s) và giải thích (30s).',
-    pastelClass: 'pastel-lavender',
-    Icon: PlayCircle,
+    path: '/review',
+    title: 'Ôn Câu Sai & Đánh Dấu',
+    description: 'Tập trung ôn lại các câu đã đánh dấu hoặc từng trả lời sai.',
+    pastelClass: 'pastel-rose',
+    Icon: BookmarkCheck,
   },
   {
     path: '/practice-fixed',
@@ -54,16 +53,9 @@ const ALL_MODES = [
   {
     path: '/practice-random',
     title: 'Đề Ngẫu Nhiên (Random)',
-    description: 'Trộn ngẫu nhiên 60 câu hỏi, thời gian làm bài 30 phút.',
+    description: 'Tự chọn số lượng câu hỏi ngẫu nhiên và thời gian làm bài.',
     pastelClass: 'pastel-butter',
     Icon: Shuffle,
-  },
-  {
-    path: '/review',
-    title: 'Ôn Câu Sai & Đánh Dấu',
-    description: 'Tập trung ôn lại các câu đã đánh dấu hoặc từng trả lời sai.',
-    pastelClass: 'pastel-rose',
-    Icon: BookmarkCheck,
   },
 ];
 

@@ -138,7 +138,7 @@ export default function FixedPractice() {
         <div className="main-content">
           <div className="flex-between mb-4 sticky-bar">
             <button className="btn btn-secondary" onClick={() => setSelectedExam(null)}>
-              <ArrowLeft size={20} /> Đổi đề
+              <ArrowLeft size={20} /> Quay lại
             </button>
 
             <span className="count-pill" style={{ fontSize: '1rem', padding: '0.35rem 1rem' }}>
