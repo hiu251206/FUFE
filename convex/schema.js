@@ -7,6 +7,8 @@ export default defineSchema({
     name: v.string(),
     code: v.optional(v.string()),
     order: v.number(),
+    examQuestionCount: v.optional(v.number()),
+    examDurationMinutes: v.optional(v.number()),
   })
     .index("by_slug", ["slug"])
     .index("by_order", ["order"]),

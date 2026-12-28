@@ -1,7 +1,8 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
+import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import QuestionCard from '../components/exam/QuestionCard';
 import QuestionNavSidebar from '../components/exam/QuestionNavSidebar';
 import ResultScreen from '../components/exam/ResultScreen';
@@ -20,6 +21,13 @@ export default function UntimedPractice() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const startedAtRef = useRef(0);
+  const { setGuard, requestExit } = useNavigationGuard();
+
+  useEffect(() => {
+    const active = !loading && questionsData && questionsData.length > 0 && !isSubmitted;
+    setGuard(active, 'Bạn chưa hoàn thành bài kiểm tra. Nếu thoát, kết quả đang làm sẽ không được lưu. Bạn có chắc muốn thoát không?');
+    return () => setGuard(false);
+  }, [loading, questionsData, isSubmitted, setGuard]);
 
   const handleAnswerChange = (index, answers) => {
     if (!startedAtRef.current) startedAtRef.current = Date.now();
@@ -89,7 +97,7 @@ export default function UntimedPractice() {
 
         <div className="main-content">
           <div className="flex-between mb-4 sticky-bar">
-            <button className="btn btn-secondary" onClick={() => navigate('/')}>
+            <button className="btn btn-secondary" onClick={() => requestExit(() => navigate('/'))}>
               <ArrowLeft size={20} /> Quay lại
             </button>
 

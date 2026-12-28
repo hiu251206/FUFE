@@ -3,11 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import QuestionCard from '../components/exam/QuestionCard';
 import { useSubject } from '../contexts/SubjectContext';
+import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import { isAnswerCorrect } from '../utils/examHelpers';
 
 export default function StudyMode() {
   const navigate = useNavigate();
   const { questions: questionsData, loading, updateWrongQuestions } = useSubject();
+  const { setGuard, requestExit } = useNavigationGuard();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState({});
   const [checkedStates, setCheckedStates] = useState({});
@@ -15,6 +17,12 @@ export default function StudyMode() {
 
   const question = questionsData?.[currentIndex] || null;
   const isChecked = !!checkedStates[currentIndex];
+
+  useEffect(() => {
+    const active = !loading && questionsData && questionsData.length > 0;
+    setGuard(active, 'Bạn đang học dở bài học hiện tại. Bạn có chắc chắn muốn thoát không?');
+    return () => setGuard(false);
+  }, [loading, questionsData, setGuard]);
 
   const goToQuestion = useCallback(
     (nextIndex) => {
@@ -134,7 +142,7 @@ export default function StudyMode() {
   return (
     <div>
       <div className="flex-between mb-4">
-        <button className="btn btn-secondary" onClick={() => navigate('/')}>
+        <button className="btn btn-secondary" onClick={() => requestExit(() => navigate('/'))}>
           <ArrowLeft size={20} /> Quay lại
         </button>
         <div style={{ fontWeight: 'bold', fontSize: '1.2rem' }}>Chế độ Học (Study Mode)</div>

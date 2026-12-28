@@ -1,7 +1,8 @@
-import { useState, useMemo, useCallback, useRef } from 'react';
+import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
+import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import QuestionCard from '../components/exam/QuestionCard';
 import QuestionNavSidebar from '../components/exam/QuestionNavSidebar';
 import Timer from '../components/exam/Timer';
@@ -9,30 +10,40 @@ import ResultScreen from '../components/exam/ResultScreen';
 import PopupModal from '../components/common/PopupModal';
 import { summarizeExamSubmission } from '../utils/examHelpers';
 
-const QUESTIONS_PER_EXAM = 60;
-const EXAM_DURATION = 40;
-
 export default function FixedPractice() {
   const navigate = useNavigate();
   const {
+    subjects,
+    selectedSubjectId,
     questions: questionsData,
     loading,
     recordExamResult,
     updateWrongQuestions,
   } = useSubject();
+
+  const activeSubject = subjects.find((s) => s._id === selectedSubjectId);
+  const questionsPerExam = activeSubject?.examQuestionCount || 60;
+  const examDuration = activeSubject?.examDurationMinutes || questionsPerExam;
   const [selectedExam, setSelectedExam] = useState(null);
   const [userAnswers, setUserAnswers] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const startedAtRef = useRef(0);
+  const { setGuard, requestExit } = useNavigationGuard();
 
-  const numExams = Math.ceil(questionsData.length / QUESTIONS_PER_EXAM);
+  useEffect(() => {
+    const active = selectedExam !== null && !isSubmitted;
+    setGuard(active, 'Bạn chưa hoàn thành bài kiểm tra. Nếu thoát, kết quả đang làm sẽ không được lưu. Bạn có chắc muốn thoát không?');
+    return () => setGuard(false);
+  }, [selectedExam, isSubmitted, setGuard]);
+
+  const numExams = Math.ceil(questionsData.length / questionsPerExam);
 
   const currentQuestions = useMemo(() => {
     if (selectedExam === null) return [];
-    const start = selectedExam * QUESTIONS_PER_EXAM;
-    return questionsData.slice(start, start + QUESTIONS_PER_EXAM);
-  }, [selectedExam, questionsData]);
+    const start = selectedExam * questionsPerExam;
+    return questionsData.slice(start, start + questionsPerExam);
+  }, [selectedExam, questionsData, questionsPerExam]);
 
   const handleAnswerChange = (index, answers) => {
     setUserAnswers((prev) => ({ ...prev, [index]: answers }));
@@ -91,6 +102,10 @@ export default function FixedPractice() {
         </div>
 
         <h2 className="title text-center mb-4">Chọn Đề Luyện Tập</h2>
+        <p className="text-center text-muted mb-4">
+          Cấu hình môn {activeSubject?.name}: <strong>{questionsPerExam} câu / đề</strong> ·{' '}
+          <strong>{examDuration} phút</strong>
+        </p>
         <div className="menu-grid">
           {Array.from({ length: numExams }).map((_, i) => (
             <div
@@ -105,8 +120,8 @@ export default function FixedPractice() {
             >
               <h3 className="menu-title">Đề {i + 1}</h3>
               <p className="text-muted">
-                Câu {i * QUESTIONS_PER_EXAM + 1} đến{' '}
-                {Math.min((i + 1) * QUESTIONS_PER_EXAM, questionsData.length)}
+                Câu {i * questionsPerExam + 1} đến{' '}
+                {Math.min((i + 1) * questionsPerExam, questionsData.length)}
               </p>
             </div>
           ))}
@@ -137,7 +152,15 @@ export default function FixedPractice() {
 
         <div className="main-content">
           <div className="flex-between mb-4 sticky-bar">
-            <button className="btn btn-secondary" onClick={() => setSelectedExam(null)}>
+            <button
+              className="btn btn-secondary"
+              onClick={() =>
+                requestExit(() => {
+                  setSelectedExam(null);
+                  setUserAnswers({});
+                })
+              }
+            >
               <ArrowLeft size={20} /> Quay lại
             </button>
 
@@ -145,7 +168,7 @@ export default function FixedPractice() {
               Đề {selectedExam + 1}
             </span>
 
-            <Timer initialMinutes={EXAM_DURATION} onTimeUp={finalizeSubmit} />
+            <Timer initialMinutes={examDuration} onTimeUp={finalizeSubmit} />
           </div>
 
           <div style={{ marginBottom: '2rem' }}>

@@ -1,13 +1,15 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, BookmarkCheck, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import QuestionCard from '../components/exam/QuestionCard';
 import { useSubject } from '../contexts/SubjectContext';
+import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import { isAnswerCorrect } from '../utils/examHelpers';
 
 export default function ReviewMode() {
   const navigate = useNavigate();
   const { questions: questionsData, loading, updateWrongQuestions } = useSubject();
+  const { setGuard, requestExit } = useNavigationGuard();
 
   const [filter, setFilter] = useState('all'); // 'all' | 'bookmarked' | 'wrong'
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -26,6 +28,12 @@ export default function ReviewMode() {
   const question = reviewQuestions[safeIndex] || null;
   const qKey = question ? question._id || question.id : null;
   const isChecked = qKey ? !!checkedStates[qKey] : false;
+
+  useEffect(() => {
+    const active = !loading && reviewQuestions.length > 0;
+    setGuard(active, 'Bạn đang ôn tập dở danh sách câu hỏi. Bạn có chắc chắn muốn thoát không?');
+    return () => setGuard(false);
+  }, [loading, reviewQuestions.length, setGuard]);
 
   const handleFilterChange = (nextFilter) => {
     setFilter(nextFilter);
@@ -71,7 +79,7 @@ export default function ReviewMode() {
   return (
     <div>
       <div className="flex-between mb-4">
-        <button className="btn btn-secondary" onClick={() => navigate('/')}>
+        <button className="btn btn-secondary" onClick={() => requestExit(() => navigate('/'))}>
           <ArrowLeft size={20} /> Quay lại
         </button>
 

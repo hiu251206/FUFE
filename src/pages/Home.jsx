@@ -39,7 +39,7 @@ const ALL_MODES = [
   {
     path: '/practice-fixed',
     title: 'Luyện Đề (Fixed Practice)',
-    description: 'Các đề cố định 60 câu trong 40 phút, chấm điểm sau khi nộp.',
+    description: 'Các đề cố định theo số câu và thời gian thi thật của từng môn.',
     pastelClass: 'pastel-peach',
     Icon: Target,
   },
@@ -119,22 +119,28 @@ export default function Home() {
     };
   }, [openMenu]);
 
-  const handleSaveSubject = async ({ name, code }) => {
+  const handleSaveSubject = async ({ name, code, examQuestionCount, examDurationMinutes }) => {
     if (subjectModal.mode === 'create') {
-      await createSubject(name, code);
+      await createSubject(name, code, examQuestionCount, examDurationMinutes);
       setSubjectModal({ open: false, mode: 'create', subject: null });
       setStatusPopup({
         open: true,
         title: 'Đã thêm môn học mới',
-        message: `Môn "${name}" đã được tạo thành công. Bạn có thể bấm nút 3 chấm để thêm câu hỏi cho môn này.`,
+        message: `Môn "${name}" (${examQuestionCount} câu / ${examDurationMinutes} phút) đã được tạo thành công.`,
       });
     } else if (subjectModal.subject) {
-      await updateSubject(subjectModal.subject._id, name, code);
+      await updateSubject(
+        subjectModal.subject._id,
+        name,
+        code,
+        examQuestionCount,
+        examDurationMinutes
+      );
       setSubjectModal({ open: false, mode: 'create', subject: null });
       setStatusPopup({
         open: true,
         title: 'Đã cập nhật môn học',
-        message: `Thông tin môn học đã được cập nhật thành "${code ? `${code} - ` : ''}${name}".`,
+        message: `Đã lưu "${code ? `${code} - ` : ''}${name}" (${examQuestionCount} câu / ${examDurationMinutes} phút).`,
       });
     }
   };
@@ -276,7 +282,7 @@ export default function Home() {
             </div>
             <button
               type="button"
-              className="btn btn-secondary btn-sm"
+              className="btn btn-pastel-amber btn-sm"
               onClick={() => navigate('/analytics')}
             >
               <BarChart3 size={15} /> Lịch sử & Thống kê
@@ -356,6 +362,12 @@ export default function Home() {
             subjectModal.subject
               ? subjectModal.subject.code || getShortCode(subjectModal.subject.name)
               : ''
+          }
+          initialExamQuestionCount={subjectModal.subject?.examQuestionCount ?? 60}
+          initialExamDurationMinutes={
+            subjectModal.subject?.examDurationMinutes ??
+            subjectModal.subject?.examQuestionCount ??
+            60
           }
           onSubmit={handleSaveSubject}
           onClose={() => setSubjectModal({ open: false, mode: 'create', subject: null })}

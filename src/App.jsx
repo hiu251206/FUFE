@@ -9,10 +9,11 @@ import ReviewMode from './pages/ReviewMode';
 import Analytics from './pages/Analytics';
 import KeyboardHelp from './components/common/KeyboardHelp';
 import Navbar from './components/common/Navbar';
+import { NavigationGuardProvider } from './contexts/NavigationGuardContext';
 
 export default function App() {
   return (
-    <>
+    <NavigationGuardProvider>
       <Navbar />
       <main className="container">
         <Routes>
@@ -27,6 +28,6 @@ export default function App() {
         </Routes>
       </main>
       <KeyboardHelp />
-    </>
+    </NavigationGuardProvider>
   );
 }

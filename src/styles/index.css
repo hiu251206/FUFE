@@ -277,6 +277,18 @@ body {
   box-shadow: 0 4px 0 #9acdf4;
 }
 
+.btn-pastel-amber {
+  background-color: #fff3db;
+  color: #b45309;
+  border: 2px solid #fbd38d;
+  box-shadow: 0 3px 0 #fbd38d;
+}
+
+.btn-pastel-amber:hover:not(:disabled) {
+  background-color: #fde8c3;
+  box-shadow: 0 4px 0 #f6be62;
+}
+
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -1526,6 +1538,30 @@ kbd {
   color: var(--text-main);
 }
 
+[data-theme='dark'] .btn-pastel-blue {
+  background-color: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 3px 0 rgba(56, 189, 248, 0.3);
+}
+
+[data-theme='dark'] .btn-pastel-blue:hover:not(:disabled) {
+  background-color: rgba(56, 189, 248, 0.3);
+  box-shadow: 0 4px 0 rgba(56, 189, 248, 0.4);
+}
+
+[data-theme='dark'] .btn-pastel-amber {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 3px 0 rgba(245, 158, 11, 0.3);
+}
+
+[data-theme='dark'] .btn-pastel-amber:hover:not(:disabled) {
+  background-color: rgba(245, 158, 11, 0.3);
+  box-shadow: 0 4px 0 rgba(245, 158, 11, 0.4);
+}
+
 [data-theme='dark'] .btn-danger-outline {
   background-color: var(--surface-warm);
 }
@@ -1935,4 +1971,168 @@ kbd {
   background: var(--danger-bg);
   color: var(--danger);
   border-color: var(--danger-border);
+}
+
+/* Responsive Adjustments for Tablet & Mobile */
+@media (max-width: 860px) {
+  .sidebar-card {
+    position: static;
+    padding: 1rem;
+  }
+
+  .question-nav-grid {
+    max-height: 156px;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  }
+
+  .sticky-bar {
+    top: 4.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-navbar-inner {
+    padding: 0.65rem 0.9rem;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .container {
+    padding: 1rem 0.85rem 4.75rem;
+  }
+
+  .card {
+    padding: 1.15rem 1rem;
+    border-radius: 14px;
+    margin-bottom: 1.1rem;
+  }
+
+  .sticky-bar {
+    padding: 0.7rem 0.85rem;
+    border-radius: 14px;
+    top: 4.2rem;
+  }
+
+  .title {
+    font-size: 1.55rem;
+  }
+
+  .btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-sm {
+    padding: 0.42rem 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  .theme-toggle-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .subject-code-tag {
+    width: 62px;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.25rem;
+  }
+
+  .panel-item-btn {
+    padding: 0.65rem 0.75rem;
+    gap: 0.55rem;
+  }
+
+  .option {
+    padding: 0.8rem 0.85rem;
+  }
+
+  .question-block {
+    padding: 1.1rem 1rem;
+  }
+
+  .modal-content {
+    padding: 1.25rem;
+    width: 94%;
+  }
+
+  .option-editor-row .form-input {
+    min-width: 0;
+  }
+
+  .score-bar-chart {
+    gap: 0.35rem;
+  }
+
+  .keyboard-help-btn {
+    width: 42px;
+    height: 42px;
+    bottom: 14px;
+    left: 14px;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .stats-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-card {
+    padding: 0.95rem 1rem;
+  }
+}
+
+/* Import .docx Modal Styles */
+.import-subject-fields {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  .import-subject-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.file-drop-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.35rem 1rem;
+  border-radius: 14px;
+  border: 2px dashed var(--border-strong);
+  background: var(--surface-warm);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.file-drop-box:hover:not(.disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.file-drop-box.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.import-preview-box {
+  padding: 0.9rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-warm);
+}
+
+.import-warnings-list {
+  margin: 0 0 0.65rem 1.2rem;
+  font-size: 0.82rem;
+  color: var(--warning);
 }

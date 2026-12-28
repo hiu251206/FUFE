@@ -1,7 +1,8 @@
-import { useState, useMemo, useCallback, useRef } from 'react';
+import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Shuffle, Clock, ListChecks, Play } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
+import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import QuestionCard from '../components/exam/QuestionCard';
 import QuestionNavSidebar from '../components/exam/QuestionNavSidebar';
 import Timer from '../components/exam/Timer';
@@ -31,6 +32,13 @@ export default function RandomPractice() {
   const [attemptSeed, setAttemptSeed] = useState(0);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const startedAtRef = useRef(0);
+  const { setGuard, requestExit } = useNavigationGuard();
+
+  useEffect(() => {
+    const active = hasStarted && !isSubmitted;
+    setGuard(active, 'Bạn chưa hoàn thành bài kiểm tra. Nếu thoát, kết quả đang làm sẽ không được lưu. Bạn có chắc muốn thoát không?');
+    return () => setGuard(false);
+  }, [hasStarted, isSubmitted, setGuard]);
 
   const effectiveCount = Math.max(1, Math.min(maxQuestions || 1, Number(questionCountInput) || 1));
   const effectiveDuration = Math.max(1, Math.min(180, Number(durationMinutes) || 1));
@@ -232,10 +240,12 @@ export default function RandomPractice() {
           <div className="flex-between mb-4 sticky-bar">
             <button
               className="btn btn-secondary"
-              onClick={() => {
-                setHasStarted(false);
-                setUserAnswers({});
-              }}
+              onClick={() =>
+                requestExit(() => {
+                  setHasStarted(false);
+                  setUserAnswers({});
+                })
+              }
             >
               <ArrowLeft size={20} /> Quay lại
             </button>
