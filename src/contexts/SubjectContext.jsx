@@ -256,10 +256,15 @@ export function SubjectProviderFallback({ children }) {
     localStorage.removeItem(LOCAL_HISTORY_KEY);
   }, []);
 
+  const subjectsWithCount = subjects.map((s) => ({
+    ...s,
+    questionCount: (questionsBySubject[s._id] || []).length,
+  }));
+
   return (
     <SubjectContext.Provider
       value={{
-        subjects,
+        subjects: subjectsWithCount,
         selectedSubjectId: activeSubjectId,
         setSelectedSubjectId,
         questions,

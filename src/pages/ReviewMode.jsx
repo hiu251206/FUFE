@@ -2,6 +2,7 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, BookmarkCheck, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import QuestionCard from '../components/exam/QuestionCard';
+import GroupedQuestionSidebar from '../components/exam/GroupedQuestionSidebar';
 import { useSubject } from '../contexts/SubjectContext';
 import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import { isAnswerCorrect } from '../utils/examHelpers';
@@ -124,30 +125,16 @@ export default function ReviewMode() {
         </div>
       ) : (
         <div className="study-layout">
-          <div className="sidebar-card">
-            <h3 className="mb-4" style={{ textAlign: 'center', fontSize: '1.05rem', fontWeight: 800 }}>
-              Danh sách ôn tập
-            </h3>
-            <div className="question-nav-grid">
-              {reviewQuestions.map((item, idx) => {
-                const itemKey = item._id || item.id;
-                const hasAnswered = userAnswers[itemKey] && userAnswers[itemKey].length > 0;
-                const isActive = idx === safeIndex;
-                return (
-                  <button
-                    key={itemKey}
-                    className={`nav-btn ${isActive ? 'active' : ''} ${
-                      hasAnswered && !isActive ? 'answered' : ''
-                    } ${item.isBookmarked && !isActive ? 'bookmarked' : ''}`}
-                    onClick={() => setCurrentIndex(idx)}
-                    title={`Câu ${idx + 1}${item.isBookmarked ? ' (Đã đánh dấu)' : ''}`}
-                  >
-                    {idx + 1}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <GroupedQuestionSidebar
+            title="Danh sách ôn tập"
+            questions={reviewQuestions}
+            currentIndex={safeIndex}
+            isAnswered={(item) => {
+              const itemKey = item._id || item.id;
+              return !!(userAnswers[itemKey] && userAnswers[itemKey].length > 0);
+            }}
+            onSelect={setCurrentIndex}
+          />
 
           <div className="main-content">
             <div className="mb-4 sticky-bar">

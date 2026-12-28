@@ -77,3 +77,25 @@ export function summarizeExamSubmission(questions, userAnswersMap) {
 
   return { correctCount, wrongIds, resolvedIds };
 }
+
+/**
+ * Lấy mã môn ngắn từ tên môn nếu chưa có trường code riêng.
+ */
+export function getSubjectCode(name = '') {
+  const codeMatch = name.match(/^([A-Z0-9]+c?):/i);
+  if (codeMatch) return codeMatch[1].toUpperCase();
+  if (name.toLowerCase().includes('software testing')) return 'SWT';
+  return name.split(' ')[0].toUpperCase();
+}
+
+/**
+ * Định dạng hiển thị môn học theo mẫu "MÃ MÔN: TÊN MÔN".
+ */
+export function formatSubjectLabel(subject) {
+  if (!subject) return '';
+  const code = subject.code || getSubjectCode(subject.name);
+  const rawName = (subject.name || '').trim();
+  const prefixRegex = new RegExp(`^${code}\\s*:\\s*`, 'i');
+  const cleanName = rawName.replace(prefixRegex, '').trim() || rawName;
+  return `${code}: ${cleanName}`;
+}

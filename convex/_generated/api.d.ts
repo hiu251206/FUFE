@@ -8,10 +8,15 @@
  * @module
  */
 
+import type * as auth from "../auth.js";
+import type * as emailActions from "../emailActions.js";
 import type * as examHistory from "../examHistory.js";
+import type * as http from "../http.js";
+import type * as lib_authHelpers from "../lib/authHelpers.js";
 import type * as questions from "../questions.js";
 import type * as seed from "../seed.js";
 import type * as subjects from "../subjects.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -20,10 +25,15 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  auth: typeof auth;
+  emailActions: typeof emailActions;
   examHistory: typeof examHistory;
+  http: typeof http;
+  "lib/authHelpers": typeof lib_authHelpers;
   questions: typeof questions;
   seed: typeof seed;
   subjects: typeof subjects;
+  users: typeof users;
 }>;
 
 /**

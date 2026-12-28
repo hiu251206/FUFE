@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function SubjectModal({
   isOpen,
@@ -11,6 +12,7 @@ export default function SubjectModal({
   onSubmit,
   onClose,
 }) {
+  const { t } = useLanguage();
   const [code, setCode] = useState(initialCode);
   const [name, setName] = useState(initialName);
   const [examQuestionCount, setExamQuestionCount] = useState(initialExamQuestionCount);
@@ -23,7 +25,7 @@ export default function SubjectModal({
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim()) {
-      setError('Vui lòng nhập tên môn học.');
+      setError(t('Vui lòng nhập tên môn học.', 'Please enter a subject name.'));
       return;
     }
     const qCount = Math.max(1, Math.floor(Number(examQuestionCount) || 60));
@@ -38,7 +40,7 @@ export default function SubjectModal({
         examDurationMinutes: dMins,
       });
     } catch (err) {
-      setError(err?.message || 'Có lỗi xảy ra.');
+      setError(err?.message || t('Có lỗi xảy ra.', 'An error occurred.'));
     } finally {
       setSaving(false);
     }
@@ -49,7 +51,9 @@ export default function SubjectModal({
       <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '480px' }}>
         <div className="flex-between mb-4">
           <h2 style={{ fontSize: '1.2rem', fontWeight: 800 }}>
-            {mode === 'create' ? 'Thêm môn học mới' : 'Chỉnh sửa môn học'}
+            {mode === 'create'
+              ? t('Thêm môn học mới', 'Add New Subject')
+              : t('Chỉnh sửa môn học', 'Edit Subject')}
           </h2>
           {!saving && (
             <button className="btn-close" onClick={onClose} type="button">
@@ -61,13 +65,13 @@ export default function SubjectModal({
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label className="form-label" htmlFor="subject-code-input">
-              Mã môn học (tùy chọn)
+              {t('Mã môn học (tùy chọn)', 'Subject Code (optional)')}
             </label>
             <input
               id="subject-code-input"
               type="text"
               className="form-input"
-              placeholder="Ví dụ: SWT301, PRN212"
+              placeholder={t('Ví dụ: SWT301, PRN212', 'e.g. SWT301, PRN212')}
               maxLength={12}
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
@@ -76,13 +80,13 @@ export default function SubjectModal({
 
           <div className="form-group">
             <label className="form-label" htmlFor="subject-name-input">
-              Tên môn học
+              {t('Tên môn học', 'Subject Name')}
             </label>
             <input
               id="subject-name-input"
               type="text"
               className="form-input"
-              placeholder="Ví dụ: PRN212: Cross-Platform Programming"
+              placeholder={t('Ví dụ: PRN212: Cross-Platform Programming', 'e.g. Software Testing')}
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoFocus
@@ -92,7 +96,7 @@ export default function SubjectModal({
           <div className="import-subject-fields" style={{ gridTemplateColumns: '1fr 1fr' }}>
             <div className="form-group">
               <label className="form-label" htmlFor="subject-exam-count">
-                Số câu / đề thi thật
+                {t('Số câu / đề thi thật', 'Questions / exam')}
               </label>
               <input
                 id="subject-exam-count"
@@ -107,7 +111,7 @@ export default function SubjectModal({
 
             <div className="form-group">
               <label className="form-label" htmlFor="subject-exam-duration">
-                Thời gian làm (phút)
+                {t('Thời gian làm (phút)', 'Duration (minutes)')}
               </label>
               <input
                 id="subject-exam-duration"
@@ -130,10 +134,14 @@ export default function SubjectModal({
               onClick={onClose}
               disabled={saving}
             >
-              Hủy
+              {t('Hủy', 'Cancel')}
             </button>
             <button type="submit" className="btn" disabled={saving}>
-              {saving ? 'Đang lưu...' : mode === 'create' ? 'Thêm môn' : 'Lưu thay đổi'}
+              {saving
+                ? t('Đang lưu...', 'Saving...')
+                : mode === 'create'
+                ? t('Thêm môn', 'Add Subject')
+                : t('Lưu thay đổi', 'Save Changes')}
             </button>
           </div>
         </form>

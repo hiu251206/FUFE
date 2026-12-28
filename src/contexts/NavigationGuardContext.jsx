@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PopupModal from '../components/common/PopupModal';
+import { useLanguage } from './LanguageContext';
 
 const NavigationGuardContext = createContext();
 
@@ -13,6 +14,7 @@ const DEFAULT_MESSAGE =
 
 export function NavigationGuardProvider({ children }) {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const isBlockedRef = useRef(false);
   const messageRef = useRef(DEFAULT_MESSAGE);
   const [pendingExit, setPendingExit] = useState(null); // { action, message }
@@ -52,10 +54,16 @@ export function NavigationGuardProvider({ children }) {
         isOpen={!!pendingExit}
         mode="confirm"
         variant="danger"
-        title="Xác nhận thoát"
-        message={pendingExit?.message || DEFAULT_MESSAGE}
-        confirmLabel="Thoát"
-        cancelLabel="Ở lại"
+        title={t('Xác nhận thoát', 'Confirm Exit')}
+        message={
+          pendingExit?.message ||
+          t(
+            'Bạn chưa hoàn thành xong bài học / bài kiểm tra hiện tại. Bạn có chắc chắn muốn thoát không?',
+            'You have not finished the current study/test session. Are you sure you want to exit?'
+          )
+        }
+        confirmLabel={t('Thoát', 'Exit')}
+        cancelLabel={t('Ở lại', 'Stay')}
         onConfirm={handleConfirmExit}
         onClose={() => setPendingExit(null)}
       />

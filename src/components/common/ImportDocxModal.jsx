@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { Upload, Download, Database, FileText, AlertCircle, X } from 'lucide-react';
 import { parseDocxFile } from '../../utils/docxParser';
 import { useSubject } from '../../contexts/SubjectContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 import PopupModal from './PopupModal';
 
 export default function ImportDocxModal({ isOpen, onClose }) {
   const { importSubjectWithQuestions } = useSubject();
+  const { t } = useLanguage();
 
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
@@ -132,10 +134,13 @@ export default function ImportDocxModal({ isOpen, onClose }) {
                 </span>
                 <div>
                   <h2 style={{ fontSize: '1.18rem', fontWeight: 800 }}>
-                    Import câu hỏi từ file .docx
+                    {t('Import câu hỏi từ file .docx', 'Import Questions from .docx')}
                   </h2>
                   <p className="text-muted" style={{ fontSize: '0.82rem' }}>
-                    Chuyển đổi .docx sang JSON và lưu thành bộ câu hỏi mới
+                    {t(
+                      'Chuyển đổi .docx sang JSON và lưu thành bộ câu hỏi mới',
+                      'Convert .docx to JSON and save as a new subject'
+                    )}
                   </p>
                 </div>
               </div>
@@ -149,13 +154,13 @@ export default function ImportDocxModal({ isOpen, onClose }) {
             <div className="import-subject-fields">
               <div className="form-group">
                 <label className="form-label" htmlFor="import-code-input">
-                  1. Mã môn học <span style={{ color: 'var(--danger)' }}>*</span>
+                  1. {t('Mã môn học', 'Subject Code')} <span style={{ color: 'var(--danger)' }}>*</span>
                 </label>
                 <input
                   id="import-code-input"
                   type="text"
                   className="form-input"
-                  placeholder="Ví dụ: SWT301"
+                  placeholder={t('Ví dụ: SWT301', 'e.g. SWT301')}
                   maxLength={12}
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
@@ -164,13 +169,13 @@ export default function ImportDocxModal({ isOpen, onClose }) {
 
               <div className="form-group">
                 <label className="form-label" htmlFor="import-name-input">
-                  2. Tên môn học <span style={{ color: 'var(--danger)' }}>*</span>
+                  2. {t('Tên môn học', 'Subject Name')} <span style={{ color: 'var(--danger)' }}>*</span>
                 </label>
                 <input
                   id="import-name-input"
                   type="text"
                   className="form-input"
-                  placeholder="Ví dụ: Software Testing"
+                  placeholder={t('Ví dụ: Software Testing', 'e.g. Software Testing')}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
@@ -180,7 +185,7 @@ export default function ImportDocxModal({ isOpen, onClose }) {
             <div className="import-subject-fields" style={{ gridTemplateColumns: '1fr 1fr' }}>
               <div className="form-group">
                 <label className="form-label" htmlFor="import-exam-count">
-                  Số câu / đề thi thật
+                  {t('Số câu / đề thi thật', 'Questions / exam')}
                 </label>
                 <input
                   id="import-exam-count"
@@ -195,7 +200,7 @@ export default function ImportDocxModal({ isOpen, onClose }) {
 
               <div className="form-group">
                 <label className="form-label" htmlFor="import-exam-duration">
-                  Thời gian làm (phút)
+                  {t('Thời gian làm (phút)', 'Duration (minutes)')}
                 </label>
                 <input
                   id="import-exam-duration"
@@ -210,7 +215,7 @@ export default function ImportDocxModal({ isOpen, onClose }) {
             </div>
 
             <div className="form-group">
-              <label className="form-label">3. Chọn file .docx</label>
+              <label className="form-label">3. {t('Chọn file .docx', 'Select .docx file')}</label>
               <label
                 className={`file-drop-box ${!isSubjectInfoReady ? 'disabled' : ''}`}
               >
@@ -224,16 +229,19 @@ export default function ImportDocxModal({ isOpen, onClose }) {
                 <FileText size={24} style={{ color: 'var(--primary)' }} />
                 {!isSubjectInfoReady ? (
                   <span className="text-muted" style={{ fontSize: '0.88rem' }}>
-                    Vui lòng nhập đầy đủ <strong>Mã môn</strong> và <strong>Tên môn</strong> trước khi chọn file
+                    {t(
+                      'Vui lòng nhập đầy đủ Mã môn và Tên môn trước khi chọn file',
+                      'Please enter Subject Code and Subject Name before choosing a file'
+                    )}
                   </span>
                 ) : parsing ? (
-                  <span>Đang phân tích file .docx...</span>
+                  <span>{t('Đang phân tích file .docx...', 'Parsing .docx file...')}</span>
                 ) : fileName ? (
                   <span>
-                    Đã chọn: <strong>{fileName}</strong> (bấm để đổi file khác)
+                    {t('Đã chọn:', 'Selected:')} <strong>{fileName}</strong>
                   </span>
                 ) : (
-                  <span>Bấm để chọn file .docx từ máy tính</span>
+                  <span>{t('Bấm để chọn file .docx từ máy tính', 'Click to select a .docx file')}</span>
                 )}
               </label>
             </div>
@@ -288,7 +296,7 @@ export default function ImportDocxModal({ isOpen, onClose }) {
                 onClick={handleDownloadJson}
                 disabled={parsedQuestions.length === 0 || saving}
               >
-                <Download size={16} /> Tải file JSON
+                <Download size={16} /> {t('Tải file JSON', 'Download JSON')}
               </button>
 
               <div style={{ display: 'flex', gap: '0.65rem' }}>
@@ -298,7 +306,7 @@ export default function ImportDocxModal({ isOpen, onClose }) {
                   onClick={resetAndClose}
                   disabled={saving}
                 >
-                  Đóng
+                  {t('Đóng', 'Close')}
                 </button>
                 <button
                   type="button"
@@ -307,7 +315,7 @@ export default function ImportDocxModal({ isOpen, onClose }) {
                   disabled={!isSubjectInfoReady || parsedQuestions.length === 0 || saving}
                 >
                   <Database size={16} />
-                  {saving ? 'Đang lưu...' : 'Lưu bộ câu hỏi'}
+                  {saving ? t('Đang lưu...', 'Saving...') : t('Lưu bộ câu hỏi', 'Save Question Set')}
                 </button>
               </div>
             </div>
@@ -319,7 +327,7 @@ export default function ImportDocxModal({ isOpen, onClose }) {
         isOpen={successPopup.open}
         mode="status"
         variant="success"
-        title="Import thành công"
+        title={t('Import thành công', 'Import Successful')}
         message={successPopup.message}
         onClose={() => setSuccessPopup({ open: false, message: '' })}
       />

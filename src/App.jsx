@@ -9,6 +9,7 @@ import ReviewMode from './pages/ReviewMode';
 import Analytics from './pages/Analytics';
 import KeyboardHelp from './components/common/KeyboardHelp';
 import Navbar from './components/common/Navbar';
+import ProtectedRoute from './components/common/ProtectedRoute';
 import { NavigationGuardProvider } from './contexts/NavigationGuardContext';
 
 export default function App() {
@@ -18,13 +19,62 @@ export default function App() {
       <main className="container">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/study" element={<StudyMode />} />
-          <Route path="/practice-fixed" element={<FixedPractice />} />
-          <Route path="/practice-untimed" element={<UntimedPractice />} />
-          <Route path="/practice-random" element={<RandomPractice />} />
-          <Route path="/manage-questions" element={<ManageQuestions />} />
-          <Route path="/review" element={<ReviewMode />} />
-          <Route path="/analytics" element={<Analytics />} />
+          <Route
+            path="/study"
+            element={
+              <ProtectedRoute>
+                <StudyMode />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/practice-fixed"
+            element={
+              <ProtectedRoute>
+                <FixedPractice />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/practice-untimed"
+            element={
+              <ProtectedRoute>
+                <UntimedPractice />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/practice-random"
+            element={
+              <ProtectedRoute>
+                <RandomPractice />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/review"
+            element={
+              <ProtectedRoute>
+                <ReviewMode />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/analytics"
+            element={
+              <ProtectedRoute>
+                <Analytics />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/manage-questions"
+            element={
+              <ProtectedRoute requireAdmin={true}>
+                <ManageQuestions />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </main>
       <KeyboardHelp />

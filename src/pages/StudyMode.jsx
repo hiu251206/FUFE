@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import QuestionCard from '../components/exam/QuestionCard';
+import GroupedQuestionSidebar from '../components/exam/GroupedQuestionSidebar';
 import { useSubject } from '../contexts/SubjectContext';
 import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import { isAnswerCorrect } from '../utils/examHelpers';
@@ -149,30 +150,13 @@ export default function StudyMode() {
       </div>
 
       <div className="study-layout">
-        <div className="sidebar-card">
-          <h3 className="mb-4" style={{ textAlign: 'center', fontSize: '1.05rem', fontWeight: 800 }}>
-            Mục lục câu hỏi
-          </h3>
-          <div className="question-nav-grid">
-            {questionsData.map((item, idx) => {
-              const hasAnswered = userAnswers[idx] && userAnswers[idx].length > 0;
-              const isActive = idx === currentIndex;
-              const isBookmarked = !!item.isBookmarked;
-              return (
-                <button
-                  key={idx}
-                  className={`nav-btn ${isActive ? 'active' : ''} ${
-                    hasAnswered && !isActive ? 'answered' : ''
-                  } ${isBookmarked && !isActive ? 'bookmarked' : ''}`}
-                  onClick={() => goToQuestion(idx)}
-                  title={`Câu ${idx + 1}${isBookmarked ? ' (Đã đánh dấu)' : ''}`}
-                >
-                  {idx + 1}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <GroupedQuestionSidebar
+          title="Mục lục câu hỏi"
+          questions={questionsData}
+          currentIndex={currentIndex}
+          isAnswered={(_, idx) => !!(userAnswers[idx] && userAnswers[idx].length > 0)}
+          onSelect={goToQuestion}
+        />
 
         <div className="main-content">
           <div className="mb-4 sticky-bar">

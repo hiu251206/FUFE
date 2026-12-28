@@ -58,13 +58,14 @@ export const SUBJECT_SEED_LIST = [
 ];
 
 export const FALLBACK_SUBJECTS = SUBJECT_SEED_LIST.map(
-  ({ slug, name, order, examQuestionCount, examDurationMinutes }) => ({
+  ({ slug, name, order, examQuestionCount, examDurationMinutes, questions }) => ({
     _id: slug,
     slug,
     name,
     order,
     examQuestionCount,
     examDurationMinutes,
+    questionCount: questions.length,
   })
 );
 

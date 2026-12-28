@@ -1,14 +1,28 @@
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
+import { requireAdmin } from "./lib/authHelpers";
 
 export const list = query({
   args: {},
   handler: async (ctx) => {
-    return await ctx.db
+    const subjects = await ctx.db
       .query("subjects")
       .withIndex("by_order")
       .order("asc")
       .collect();
+
+    return await Promise.all(
+      subjects.map(async (s) => {
+        const questions = await ctx.db
+          .query("questions")
+          .withIndex("by_subject", (q) => q.eq("subjectId", s._id))
+          .collect();
+        return {
+          ...s,
+          questionCount: questions.length,
+        };
+      })
+    );
   },
 });
 
@@ -20,6 +34,7 @@ export const create = mutation({
     examDurationMinutes: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx);
     const trimmed = args.name.trim();
     if (!trimmed) {
       throw new Error("Tên môn học không được để trống.");
@@ -60,6 +75,7 @@ export const update = mutation({
     examDurationMinutes: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx);
     const trimmed = args.name.trim();
     if (!trimmed) {
       throw new Error("Tên môn học không được để trống.");
@@ -85,6 +101,7 @@ export const remove = mutation({
     id: v.id("subjects"),
   },
   handler: async (ctx, args) => {
+    await requireAdmin(ctx);
     const questions = await ctx.db
       .query("questions")
       .withIndex("by_subject", (q) => q.eq("subjectId", args.id))
