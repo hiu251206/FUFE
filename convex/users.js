@@ -16,6 +16,7 @@ export const currentUser = query({
       email: user.email || "",
       image: user.image || "",
       role: user.role || "user",
+      status: user.status || "active",
     };
   },
 });
@@ -60,19 +61,87 @@ export const list = query({
       _id: u._id,
       name: u.name || "",
       email: u.email || "",
+      image: u.image || "",
       role: u.role || "user",
+      status: u.status || "active",
+      deletedAt: u.deletedAt ?? null,
     }));
   },
 });
 
-export const setRole = mutation({
+export const createUser = mutation({
+  args: {
+    name: v.string(),
+    email: v.string(),
+    role: v.union(v.literal("admin"), v.literal("user")),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+    const trimmedName = args.name.trim();
+    const trimmedEmail = args.email.trim().toLowerCase();
+    if (!trimmedName || !trimmedEmail) {
+      throw new Error("Tên và email không được để trống.");
+    }
+
+    const existing = await ctx.db
+      .query("users")
+      .withIndex("email", (q) => q.eq("email", trimmedEmail))
+      .first();
+    if (existing) {
+      throw new Error("Email này đã tồn tại trong hệ thống.");
+    }
+
+    return await ctx.db.insert("users", {
+      name: trimmedName,
+      email: trimmedEmail,
+      role: args.role,
+      status: "active",
+    });
+  },
+});
+
+export const updateUser = mutation({
   args: {
     userId: v.id("users"),
     role: v.union(v.literal("admin"), v.literal("user")),
   },
   handler: async (ctx, args) => {
-    await requireAdmin(ctx);
-    await ctx.db.patch(args.userId, { role: args.role });
+    const { userId: currentAdminId } = await requireAdmin(ctx);
+
+    if (args.userId === currentAdminId && args.role !== "admin") {
+      throw new Error("Không thể tự hạ quyền Admin của chính mình.");
+    }
+
+    await ctx.db.patch(args.userId, {
+      role: args.role,
+    });
     return args.userId;
+  },
+});
+
+export const toggleStatus = mutation({
+  args: {
+    userId: v.id("users"),
+  },
+  handler: async (ctx, args) => {
+    const { userId: currentAdminId } = await requireAdmin(ctx);
+    if (args.userId === currentAdminId) {
+      throw new Error("Không thể tự vô hiệu hóa tài khoản đang đăng nhập.");
+    }
+
+    const target = await ctx.db.get(args.userId);
+    if (!target) {
+      throw new Error("Không tìm thấy người dùng.");
+    }
+
+    const isCurrentlyDisabled = target.status === "disabled";
+    const nextStatus = isCurrentlyDisabled ? "active" : "disabled";
+
+    await ctx.db.patch(args.userId, {
+      status: nextStatus,
+      deletedAt: nextStatus === "disabled" ? Date.now() : undefined,
+    });
+
+    return nextStatus;
   },
 });

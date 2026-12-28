@@ -14,6 +14,8 @@ export default defineSchema({
     phoneVerificationTime: v.optional(v.number()),
     isAnonymous: v.optional(v.boolean()),
     role: v.optional(v.union(v.literal("admin"), v.literal("user"))),
+    status: v.optional(v.union(v.literal("active"), v.literal("disabled"))),
+    deletedAt: v.optional(v.number()),
   }).index("email", ["email"]),
 
   subjects: defineTable({

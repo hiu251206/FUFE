@@ -289,7 +289,7 @@ export default function Home() {
                     </div>
 
                     <span className="subject-count-pill">
-                      {subject.questionCount ?? 0} câu
+                      {subject.questionCount ?? 0} {t('câu', 'questions')}
                     </span>
 
                     {isAdmin && (

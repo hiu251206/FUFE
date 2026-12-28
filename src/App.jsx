@@ -7,6 +7,7 @@ import RandomPractice from './pages/RandomPractice';
 import ManageQuestions from './pages/ManageQuestions';
 import ReviewMode from './pages/ReviewMode';
 import Analytics from './pages/Analytics';
+import ManageUsers from './pages/ManageUsers';
 import KeyboardHelp from './components/common/KeyboardHelp';
 import Navbar from './components/common/Navbar';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -72,6 +73,14 @@ export default function App() {
             element={
               <ProtectedRoute requireAdmin={true}>
                 <ManageQuestions />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/users"
+            element={
+              <ProtectedRoute requireAdmin={true}>
+                <ManageUsers />
               </ProtectedRoute>
             }
           />

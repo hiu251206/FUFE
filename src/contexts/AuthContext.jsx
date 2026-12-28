@@ -12,6 +12,23 @@ export function useAuth() {
 const LOCAL_USER_KEY = 'fufe-demo-user';
 
 export function AuthProviderFallback({ children }) {
+  const [demoUsers, setDemoUsers] = useState([
+    {
+      _id: 'demo-user',
+      name: 'Admin Demo',
+      email: 'admin@fufe.edu.vn',
+      role: 'admin',
+      status: 'active',
+    },
+    {
+      _id: 'demo-student',
+      name: 'Nguyễn Văn A',
+      email: 'student@fufe.edu.vn',
+      role: 'user',
+      status: 'active',
+    },
+  ]);
+
   const [user, setUser] = useState(() => {
     try {
       const raw = localStorage.getItem(LOCAL_USER_KEY);
@@ -108,12 +125,48 @@ export function AuthProviderFallback({ children }) {
     });
   }, []);
 
+  const createUser = useCallback(async ({ name, email, role }) => {
+    const trimmedEmail = email.trim().toLowerCase();
+    setDemoUsers((prev) => {
+      if (prev.some((u) => u.email.toLowerCase() === trimmedEmail)) {
+        throw new Error('Email này đã tồn tại trong hệ thống.');
+      }
+      return [
+        ...prev,
+        {
+          _id: `demo-${Date.now()}`,
+          name: name.trim(),
+          email: trimmedEmail,
+          role,
+          status: 'active',
+        },
+      ];
+    });
+  }, []);
+
+  const updateUser = useCallback(async ({ userId, role }) => {
+    setDemoUsers((prev) =>
+      prev.map((u) => (u._id === userId ? { ...u, role } : u))
+    );
+  }, []);
+
+  const toggleUserStatus = useCallback(async (userId) => {
+    setDemoUsers((prev) =>
+      prev.map((u) =>
+        u._id === userId
+          ? { ...u, status: u.status === 'disabled' ? 'active' : 'disabled' }
+          : u
+      )
+    );
+  }, []);
+
   return (
     <AuthContext.Provider
       value={{
         user,
         isAuthenticated: !!user,
         isAdmin: user?.role === 'admin',
+        isDisabled: user?.status === 'disabled',
         authLoading: false,
         isConvexAuth: false,
         signInWithPassword,
@@ -122,6 +175,10 @@ export function AuthProviderFallback({ children }) {
         signInWithGoogle,
         signOut,
         updateProfile,
+        usersList: demoUsers,
+        createUser,
+        updateUser,
+        toggleUserStatus,
         authModalOpen,
         authRedirectTo,
         openAuthModal,
@@ -137,8 +194,14 @@ export function AuthProviderConvex({ children }) {
   const { isAuthenticated, isLoading } = useConvexAuth();
   const { signIn, signOut: convexSignOut } = useAuthActions();
   const currentUser = useQuery(anyApi.users.currentUser, isAuthenticated ? {} : 'skip');
+  const isAdmin = currentUser?.role === 'admin';
+  const usersList = useQuery(anyApi.users.list, isAdmin ? {} : 'skip');
+
   const generateUploadUrlMut = useMutation(anyApi.users.generateAvatarUploadUrl);
   const updateProfileMut = useMutation(anyApi.users.updateProfile);
+  const createUserMut = useMutation(anyApi.users.createUser);
+  const updateUserMut = useMutation(anyApi.users.updateUser);
+  const toggleUserStatusMut = useMutation(anyApi.users.toggleStatus);
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authRedirectTo, setAuthRedirectTo] = useState(null);
@@ -221,12 +284,34 @@ export function AuthProviderConvex({ children }) {
     [generateUploadUrlMut, updateProfileMut]
   );
 
+  const createUser = useCallback(
+    async ({ name, email, role }) => {
+      return await createUserMut({ name, email, role });
+    },
+    [createUserMut]
+  );
+
+  const updateUser = useCallback(
+    async ({ userId, role }) => {
+      return await updateUserMut({ userId, role });
+    },
+    [updateUserMut]
+  );
+
+  const toggleUserStatus = useCallback(
+    async (userId) => {
+      return await toggleUserStatusMut({ userId });
+    },
+    [toggleUserStatusMut]
+  );
+
   return (
     <AuthContext.Provider
       value={{
         user: currentUser || null,
         isAuthenticated,
-        isAdmin: currentUser?.role === 'admin',
+        isAdmin,
+        isDisabled: currentUser?.status === 'disabled',
         authLoading: isLoading || (isAuthenticated && currentUser === undefined),
         isConvexAuth: true,
         signInWithPassword,
@@ -235,6 +320,10 @@ export function AuthProviderConvex({ children }) {
         signInWithGoogle,
         signOut,
         updateProfile,
+        usersList: usersList || [],
+        createUser,
+        updateUser,
+        toggleUserStatus,
         authModalOpen,
         authRedirectTo,
         openAuthModal,
