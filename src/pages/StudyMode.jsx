@@ -146,17 +146,18 @@ export default function StudyMode() {
             Mục lục câu hỏi
           </h3>
           <div className="question-nav-grid">
-            {questionsData.map((_, idx) => {
+            {questionsData.map((item, idx) => {
               const hasAnswered = userAnswers[idx] && userAnswers[idx].length > 0;
               const isActive = idx === currentIndex;
+              const isBookmarked = !!item.isBookmarked;
               return (
                 <button
                   key={idx}
                   className={`nav-btn ${isActive ? 'active' : ''} ${
                     hasAnswered && !isActive ? 'answered' : ''
-                  }`}
+                  } ${isBookmarked && !isActive ? 'bookmarked' : ''}`}
                   onClick={() => goToQuestion(idx)}
-                  title={`Câu ${idx + 1}`}
+                  title={`Câu ${idx + 1}${isBookmarked ? ' (Đã đánh dấu)' : ''}`}
                 >
                   {idx + 1}
                 </button>

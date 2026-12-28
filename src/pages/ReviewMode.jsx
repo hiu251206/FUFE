@@ -130,9 +130,9 @@ export default function ReviewMode() {
                     key={itemKey}
                     className={`nav-btn ${isActive ? 'active' : ''} ${
                       hasAnswered && !isActive ? 'answered' : ''
-                    }`}
+                    } ${item.isBookmarked && !isActive ? 'bookmarked' : ''}`}
                     onClick={() => setCurrentIndex(idx)}
-                    title={`Câu ${idx + 1}`}
+                    title={`Câu ${idx + 1}${item.isBookmarked ? ' (Đã đánh dấu)' : ''}`}
                   >
                     {idx + 1}
                   </button>

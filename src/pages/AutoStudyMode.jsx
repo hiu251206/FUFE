@@ -148,18 +148,21 @@ export default function AutoStudyMode() {
             Mục lục câu hỏi
           </h3>
           <div className="question-nav-grid">
-            {questionsData.map((_, idx) => {
+            {questionsData.map((item, idx) => {
               const isActive = idx === currentIndex;
+              const isBookmarked = !!item.isBookmarked;
               return (
                 <button
                   key={idx}
-                  className={`nav-btn ${isActive ? 'active' : ''}`}
+                  className={`nav-btn ${isActive ? 'active' : ''} ${
+                    isBookmarked && !isActive ? 'bookmarked' : ''
+                  }`}
                   onClick={() => {
                     setCurrentIndex(idx);
                     setMode('READING_QUESTION');
                     setTimeLeft(timeQuestionConfig);
                   }}
-                  title={`Câu ${idx + 1}`}
+                  title={`Câu ${idx + 1}${isBookmarked ? ' (Đã đánh dấu)' : ''}`}
                 >
                   {idx + 1}
                 </button>

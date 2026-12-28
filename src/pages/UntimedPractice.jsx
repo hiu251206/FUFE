@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
 import QuestionCard from '../components/exam/QuestionCard';
+import QuestionNavSidebar from '../components/exam/QuestionNavSidebar';
 import ResultScreen from '../components/exam/ResultScreen';
+import PopupModal from '../components/common/PopupModal';
 import { summarizeExamSubmission } from '../utils/examHelpers';
 
 export default function UntimedPractice() {
@@ -16,6 +18,7 @@ export default function UntimedPractice() {
   } = useSubject();
   const [userAnswers, setUserAnswers] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const startedAtRef = useRef(0);
 
   const handleAnswerChange = (index, answers) => {
@@ -32,13 +35,9 @@ export default function UntimedPractice() {
   }
 
   const answeredCount = Object.keys(userAnswers).filter((k) => userAnswers[k].length > 0).length;
-  const isAllAnswered = answeredCount === questionsData.length;
+  const unansweredCount = questionsData.length - answeredCount;
 
-  const handleSubmit = () => {
-    if (!isAllAnswered) {
-      alert('Bạn phải trả lời tất cả các câu hỏi mới được xem kết quả!');
-      return;
-    }
+  const finalizeSubmit = () => {
     const { correctCount, wrongIds, resolvedIds } = summarizeExamSubmission(
       questionsData,
       userAnswers
@@ -55,8 +54,17 @@ export default function UntimedPractice() {
     });
     updateWrongQuestions(wrongIds, resolvedIds);
 
+    setConfirmSubmitOpen(false);
     setIsSubmitted(true);
     window.scrollTo(0, 0);
+  };
+
+  const handleSubmitClick = () => {
+    if (unansweredCount > 0) {
+      setConfirmSubmitOpen(true);
+      return;
+    }
+    finalizeSubmit();
   };
 
   if (isSubmitted) {
@@ -76,32 +84,55 @@ export default function UntimedPractice() {
 
   return (
     <div>
-      <div className="flex-between mb-4 sticky-bar">
-        <button className="btn btn-secondary" onClick={() => navigate('/')}>
-          <ArrowLeft size={20} /> Quay lại
-        </button>
+      <div className="study-layout">
+        <QuestionNavSidebar questions={questionsData} userAnswers={userAnswers} />
 
-        <span className="count-pill" style={{ fontSize: '0.98rem', padding: '0.35rem 1rem' }}>
-          Đã làm: {answeredCount} / {questionsData.length}
-        </span>
+        <div className="main-content">
+          <div className="flex-between mb-4 sticky-bar">
+            <button className="btn btn-secondary" onClick={() => navigate('/')}>
+              <ArrowLeft size={20} /> Quay lại
+            </button>
 
-        <button className="btn" onClick={handleSubmit} disabled={!isAllAnswered}>
-          Nộp Bài
-        </button>
+            <span className="count-pill" style={{ fontSize: '0.98rem', padding: '0.35rem 1rem' }}>
+              Đã làm: {answeredCount} / {questionsData.length}
+            </span>
+
+            <button className="btn" onClick={handleSubmitClick}>
+              Nộp Bài
+            </button>
+          </div>
+
+          <div style={{ marginBottom: '2rem' }}>
+            {questionsData.map((q, index) => (
+              <div
+                key={q._id || q.id}
+                id={`question-${index}`}
+                style={{ scrollMarginTop: '6.5rem' }}
+              >
+                <QuestionCard
+                  question={q}
+                  index={index}
+                  userAnswers={userAnswers[index] || []}
+                  onAnswerChange={(ans) => handleAnswerChange(index, ans)}
+                  showFeedback={false}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div style={{ marginBottom: '2rem' }}>
-        {questionsData.map((q, index) => (
-          <QuestionCard
-            key={q._id || q.id}
-            question={q}
-            index={index}
-            userAnswers={userAnswers[index] || []}
-            onAnswerChange={(ans) => handleAnswerChange(index, ans)}
-            showFeedback={false}
-          />
-        ))}
-      </div>
+      <PopupModal
+        isOpen={confirmSubmitOpen}
+        mode="confirm"
+        variant="danger"
+        title="Còn câu chưa hoàn thành"
+        message={`Bạn còn ${unansweredCount} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`}
+        confirmLabel="Vẫn nộp bài"
+        cancelLabel="Làm tiếp"
+        onConfirm={finalizeSubmit}
+        onClose={() => setConfirmSubmitOpen(false)}
+      />
     </div>
   );
 }

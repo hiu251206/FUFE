@@ -1062,6 +1062,12 @@ body {
   color: #246a3e;
 }
 
+.nav-btn.bookmarked {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
 /* Timer Pill */
 .timer-pill {
   display: inline-flex;
@@ -1618,6 +1624,12 @@ kbd {
 
 [data-theme='dark'] .nav-btn.answered {
   color: #7cd499;
+}
+
+[data-theme='dark'] .nav-btn.bookmarked {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fcd34d;
 }
 
 /* Pastel Rose & Bookmark & Wrong Pill */
