@@ -17,6 +17,8 @@ export const listBySubject = query({
       options: q.options,
       correctAnswers: q.correctAnswers,
       explanation: q.explanation ?? "",
+      isBookmarked: !!q.isBookmarked,
+      isWrong: !!q.isWrong,
     }));
   },
 });
@@ -44,6 +46,8 @@ export const create = mutation({
       options: args.options,
       correctAnswers: args.correctAnswers,
       explanation: args.explanation?.trim() ?? "",
+      isBookmarked: false,
+      isWrong: false,
     });
   },
 });
@@ -74,5 +78,34 @@ export const remove = mutation({
   handler: async (ctx, args) => {
     await ctx.db.delete(args.questionId);
     return args.questionId;
+  },
+});
+
+export const toggleBookmark = mutation({
+  args: {
+    questionId: v.id("questions"),
+  },
+  handler: async (ctx, args) => {
+    const question = await ctx.db.get(args.questionId);
+    if (!question) throw new Error("Không tìm thấy câu hỏi.");
+    const nextValue = !question.isBookmarked;
+    await ctx.db.patch(args.questionId, { isBookmarked: nextValue });
+    return nextValue;
+  },
+});
+
+export const updateWrongStatus = mutation({
+  args: {
+    wrongIds: v.array(v.id("questions")),
+    resolvedIds: v.array(v.id("questions")),
+  },
+  handler: async (ctx, args) => {
+    for (const id of args.wrongIds) {
+      await ctx.db.patch(id, { isWrong: true });
+    }
+    for (const id of args.resolvedIds) {
+      await ctx.db.patch(id, { isWrong: false });
+    }
+    return { updated: args.wrongIds.length + args.resolvedIds.length };
   },
 });

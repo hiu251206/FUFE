@@ -1,17 +1,25 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
 import QuestionCard from '../components/exam/QuestionCard';
 import ResultScreen from '../components/exam/ResultScreen';
+import { summarizeExamSubmission } from '../utils/examHelpers';
 
 export default function UntimedPractice() {
   const navigate = useNavigate();
-  const { questions: questionsData, loading } = useSubject();
+  const {
+    questions: questionsData,
+    loading,
+    recordExamResult,
+    updateWrongQuestions,
+  } = useSubject();
   const [userAnswers, setUserAnswers] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const startedAtRef = useRef(0);
 
   const handleAnswerChange = (index, answers) => {
+    if (!startedAtRef.current) startedAtRef.current = Date.now();
     setUserAnswers((prev) => ({ ...prev, [index]: answers }));
   };
 
@@ -31,6 +39,22 @@ export default function UntimedPractice() {
       alert('Bạn phải trả lời tất cả các câu hỏi mới được xem kết quả!');
       return;
     }
+    const { correctCount, wrongIds, resolvedIds } = summarizeExamSubmission(
+      questionsData,
+      userAnswers
+    );
+    const durationSeconds = startedAtRef.current
+      ? Math.round((Date.now() - startedAtRef.current) / 1000)
+      : undefined;
+
+    recordExamResult({
+      mode: 'Luyện Không Giới Hạn',
+      correctCount,
+      totalCount: questionsData.length,
+      durationSeconds,
+    });
+    updateWrongQuestions(wrongIds, resolvedIds);
+
     setIsSubmitted(true);
     window.scrollTo(0, 0);
   };
@@ -43,6 +67,7 @@ export default function UntimedPractice() {
         onRetry={() => {
           setUserAnswers({});
           setIsSubmitted(false);
+          startedAtRef.current = Date.now();
         }}
         onBackToHome={() => navigate('/')}
       />

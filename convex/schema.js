@@ -18,5 +18,19 @@ export default defineSchema({
     options: v.array(v.string()),
     correctAnswers: v.array(v.string()),
     explanation: v.optional(v.string()),
+    isBookmarked: v.optional(v.boolean()),
+    isWrong: v.optional(v.boolean()),
   }).index("by_subject", ["subjectId", "questionNumber"]),
+
+  examHistory: defineTable({
+    subjectId: v.id("subjects"),
+    subjectName: v.string(),
+    mode: v.string(),
+    correctCount: v.number(),
+    totalCount: v.number(),
+    durationSeconds: v.optional(v.number()),
+    createdAt: v.number(),
+  })
+    .index("by_created", ["createdAt"])
+    .index("by_subject", ["subjectId", "createdAt"]),
 });

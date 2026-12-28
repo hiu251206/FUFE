@@ -53,3 +53,27 @@ export function normalizeQuestion(q) {
     explanation: q.explanation ?? q.Explanation ?? '',
   };
 }
+
+/**
+ * Tổng hợp kết quả bài thi: số câu đúng, danh sách ID câu sai và câu đúng.
+ */
+export function summarizeExamSubmission(questions, userAnswersMap) {
+  let correctCount = 0;
+  const wrongIds = [];
+  const resolvedIds = [];
+
+  questions.forEach((q, index) => {
+    const userAns = userAnswersMap[index] || [];
+    const correctAns = q.correctAnswers || [];
+    const qId = q._id || q.id;
+
+    if (isAnswerCorrect(userAns, correctAns)) {
+      correctCount++;
+      if (q.isWrong && qId) resolvedIds.push(qId);
+    } else if (userAns.length > 0 && qId) {
+      wrongIds.push(qId);
+    }
+  });
+
+  return { correctCount, wrongIds, resolvedIds };
+}

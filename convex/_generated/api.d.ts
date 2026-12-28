@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as examHistory from "../examHistory.js";
 import type * as questions from "../questions.js";
 import type * as seed from "../seed.js";
 import type * as subjects from "../subjects.js";
@@ -19,6 +20,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  examHistory: typeof examHistory;
   questions: typeof questions;
   seed: typeof seed;
   subjects: typeof subjects;

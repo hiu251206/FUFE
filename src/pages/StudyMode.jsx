@@ -3,10 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import QuestionCard from '../components/exam/QuestionCard';
 import { useSubject } from '../contexts/SubjectContext';
+import { isAnswerCorrect } from '../utils/examHelpers';
 
 export default function StudyMode() {
   const navigate = useNavigate();
-  const { questions: questionsData, loading } = useSubject();
+  const { questions: questionsData, loading, updateWrongQuestions } = useSubject();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState({});
   const [checkedStates, setCheckedStates] = useState({});
@@ -30,13 +31,22 @@ export default function StudyMode() {
       setUserAnswers((prev) => ({ ...prev, [currentIndex]: answers }));
 
       if (questionsData && questionsData.length > 0) {
-        const isMulti = questionsData[currentIndex].correctAnswers.length > 1;
+        const currentQ = questionsData[currentIndex];
+        const isMulti = currentQ.correctAnswers.length > 1;
         if (!isMulti) {
           setCheckedStates((prev) => ({ ...prev, [currentIndex]: true }));
+          const qId = currentQ._id || currentQ.id;
+          if (qId) {
+            if (isAnswerCorrect(answers, currentQ.correctAnswers)) {
+              if (currentQ.isWrong) updateWrongQuestions([], [qId]);
+            } else {
+              updateWrongQuestions([qId], []);
+            }
+          }
         }
       }
     },
-    [currentIndex, questionsData]
+    [currentIndex, questionsData, updateWrongQuestions]
   );
 
   useEffect(() => {

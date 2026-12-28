@@ -1,21 +1,27 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
 import QuestionCard from '../components/exam/QuestionCard';
 import Timer from '../components/exam/Timer';
 import ResultScreen from '../components/exam/ResultScreen';
-import { pickRandomQuestions } from '../utils/examHelpers';
+import { pickRandomQuestions, summarizeExamSubmission } from '../utils/examHelpers';
 
 const EXAM_DURATION = 30;
 const QUESTIONS_PER_EXAM = 60;
 
 export default function RandomPractice() {
   const navigate = useNavigate();
-  const { questions: questionsData, loading } = useSubject();
+  const {
+    questions: questionsData,
+    loading,
+    recordExamResult,
+    updateWrongQuestions,
+  } = useSubject();
   const [userAnswers, setUserAnswers] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [attemptSeed, setAttemptSeed] = useState(0);
+  const startedAtRef = useRef(0);
 
   const randomQuestions = useMemo(() => {
     void attemptSeed;
@@ -23,13 +29,30 @@ export default function RandomPractice() {
   }, [questionsData, attemptSeed]);
 
   const handleAnswerChange = (index, answers) => {
+    if (!startedAtRef.current) startedAtRef.current = Date.now();
     setUserAnswers((prev) => ({ ...prev, [index]: answers }));
   };
 
   const handleSubmit = useCallback(() => {
+    const { correctCount, wrongIds, resolvedIds } = summarizeExamSubmission(
+      randomQuestions,
+      userAnswers
+    );
+    const durationSeconds = startedAtRef.current
+      ? Math.round((Date.now() - startedAtRef.current) / 1000)
+      : undefined;
+
+    recordExamResult({
+      mode: 'Đề Ngẫu Nhiên',
+      correctCount,
+      totalCount: randomQuestions.length,
+      durationSeconds,
+    });
+    updateWrongQuestions(wrongIds, resolvedIds);
+
     setIsSubmitted(true);
     window.scrollTo(0, 0);
-  }, []);
+  }, [randomQuestions, userAnswers, recordExamResult, updateWrongQuestions]);
 
   if (loading) {
     return <div className="text-center">Đang tải câu hỏi...</div>;
@@ -48,6 +71,7 @@ export default function RandomPractice() {
           setUserAnswers({});
           setIsSubmitted(false);
           setAttemptSeed((s) => s + 1);
+          startedAtRef.current = Date.now();
         }}
         onBackToHome={() => navigate('/')}
       />

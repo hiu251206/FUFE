@@ -7,7 +7,6 @@ import {
   Shuffle,
   PlayCircle,
   Database,
-  CheckCircle2,
   NotebookPen,
   Compass,
   ChevronRight,
@@ -16,6 +15,8 @@ import {
   Pencil,
   Trash2,
   FileText,
+  BookmarkCheck,
+  BarChart3,
 } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
 import SubjectModal from '../components/common/SubjectModal';
@@ -26,7 +27,6 @@ const ALL_MODES = [
     path: '/study',
     title: 'Chế độ Học (Study Mode)',
     description: 'Làm từng câu, xem đáp án và giải thích ngay lập tức.',
-    tag: 'Tức thì',
     pastelClass: 'pastel-mint',
     Icon: BookOpen,
   },
@@ -34,7 +34,6 @@ const ALL_MODES = [
     path: '/auto-study',
     title: 'Học Tự Động (Auto Study)',
     description: 'Tự động đếm ngược đọc đề (20s) và giải thích (30s).',
-    tag: 'Rảnh tay',
     pastelClass: 'pastel-lavender',
     Icon: PlayCircle,
   },
@@ -42,7 +41,6 @@ const ALL_MODES = [
     path: '/practice-fixed',
     title: 'Luyện Đề (Fixed Practice)',
     description: 'Các đề cố định 60 câu trong 40 phút, chấm điểm sau khi nộp.',
-    tag: '60 câu · 40p',
     pastelClass: 'pastel-peach',
     Icon: Target,
   },
@@ -50,7 +48,6 @@ const ALL_MODES = [
     path: '/practice-untimed',
     title: 'Luyện Không Giới Hạn',
     description: 'Không tính thời gian, hoàn thành toàn bộ câu hỏi rồi nộp bài.',
-    tag: 'Toàn bộ',
     pastelClass: 'pastel-sky',
     Icon: InfinityIcon,
   },
@@ -58,9 +55,15 @@ const ALL_MODES = [
     path: '/practice-random',
     title: 'Đề Ngẫu Nhiên (Random)',
     description: 'Trộn ngẫu nhiên 60 câu hỏi, thời gian làm bài 30 phút.',
-    tag: '60 câu · 30p',
     pastelClass: 'pastel-butter',
     Icon: Shuffle,
+  },
+  {
+    path: '/review',
+    title: 'Ôn Câu Sai & Đánh Dấu',
+    description: 'Tập trung ôn lại các câu đã đánh dấu hoặc từng trả lời sai.',
+    pastelClass: 'pastel-rose',
+    Icon: BookmarkCheck,
   },
 ];
 
@@ -240,7 +243,6 @@ export default function Home() {
                     <div className="panel-item-content">
                       <div className="panel-item-title">{subject.name}</div>
                     </div>
-                    {isSelected && <CheckCircle2 size={18} className="subject-check-icon" />}
 
                     <div className="subject-menu-anchor">
                       <button
@@ -280,11 +282,17 @@ export default function Home() {
               <Compass size={19} style={{ color: 'var(--primary)' }} />
               <strong>2. Chọn chế độ luyện tập</strong>
             </div>
-            <span className="count-pill">{ALL_MODES.length} chế độ</span>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => navigate('/analytics')}
+            >
+              <BarChart3 size={15} /> Lịch sử & Thống kê
+            </button>
           </div>
 
           <div className="panel-list">
-            {ALL_MODES.map(({ path, title, description, tag, pastelClass, Icon }) => (
+            {ALL_MODES.map(({ path, title, description, pastelClass, Icon }) => (
               <button
                 key={path}
                 type="button"
@@ -298,9 +306,6 @@ export default function Home() {
                   <div className="panel-item-title">{title}</div>
                   <div className="panel-item-desc">{description}</div>
                 </div>
-                <span className={`menu-tag ${pastelClass}`} style={{ flexShrink: 0 }}>
-                  {tag}
-                </span>
                 <ChevronRight size={17} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
               </button>
             ))}

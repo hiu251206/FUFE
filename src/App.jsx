@@ -6,6 +6,8 @@ import UntimedPractice from './pages/UntimedPractice';
 import RandomPractice from './pages/RandomPractice';
 import AutoStudyMode from './pages/AutoStudyMode';
 import ManageQuestions from './pages/ManageQuestions';
+import ReviewMode from './pages/ReviewMode';
+import Analytics from './pages/Analytics';
 import KeyboardHelp from './components/common/KeyboardHelp';
 import Navbar from './components/common/Navbar';
 
@@ -22,6 +24,8 @@ export default function App() {
           <Route path="/practice-random" element={<RandomPractice />} />
           <Route path="/auto-study" element={<AutoStudyMode />} />
           <Route path="/manage-questions" element={<ManageQuestions />} />
+          <Route path="/review" element={<ReviewMode />} />
+          <Route path="/analytics" element={<Analytics />} />
         </Routes>
       </main>
       <KeyboardHelp />

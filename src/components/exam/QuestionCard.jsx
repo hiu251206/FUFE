@@ -1,5 +1,7 @@
+import { Bookmark } from 'lucide-react';
 import FormattedContent from '../common/FormattedContent';
 import { getOptionLetter } from '../../utils/examHelpers';
+import { useSubject } from '../../contexts/SubjectContext';
 
 export default function QuestionCard({
   question,
@@ -10,7 +12,9 @@ export default function QuestionCard({
   focusedOptionIndex = -1,
   hideSelectionUI = false,
 }) {
+  const { toggleBookmark } = useSubject();
   const isMulti = question.correctAnswers.length > 1;
+  const isBookmarked = !!question.isBookmarked;
 
   const handleOptionClick = (letter) => {
     if (showFeedback) return;
@@ -28,10 +32,28 @@ export default function QuestionCard({
 
   return (
     <div className="card">
-      <h3 className="title" style={{ fontSize: '1.15rem', marginBottom: '1rem', fontWeight: 700, lineHeight: 1.55 }}>
-        <span className="question-badge">Câu {index + 1}</span>
-        <FormattedContent text={question.text} />
-      </h3>
+      <div className="question-card-header">
+        <h3
+          className="title"
+          style={{ fontSize: '1.15rem', marginBottom: 0, fontWeight: 700, lineHeight: 1.55, flex: 1 }}
+        >
+          <span className="question-badge">Câu {index + 1}</span>
+          {question.isWrong && (
+            <span className="question-wrong-pill">Hay sai</span>
+          )}
+          <FormattedContent text={question.text} />
+        </h3>
+
+        <button
+          type="button"
+          className={`bookmark-btn ${isBookmarked ? 'active' : ''}`}
+          onClick={() => toggleBookmark(question._id || question.id)}
+          title={isBookmarked ? 'Bỏ đánh dấu' : 'Đánh dấu để ôn lại sau'}
+          aria-label={isBookmarked ? 'Bỏ đánh dấu' : 'Đánh dấu câu hỏi'}
+        >
+          <Bookmark size={18} fill={isBookmarked ? 'currentColor' : 'none'} />
+        </button>
+      </div>
 
       {[226, 231, 232, 233].includes(question.id) && (
         <img

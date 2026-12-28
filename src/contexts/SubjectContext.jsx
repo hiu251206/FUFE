@@ -13,16 +13,39 @@ export function useSubject() {
   return useContext(SubjectContext);
 }
 
+const LOCAL_HISTORY_KEY = 'fufe-exam-history';
+const LOCAL_FLAGS_KEY = 'fufe-question-flags';
+
+function readLocalJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export function SubjectProviderFallback({ children }) {
   const [subjects, setSubjects] = useState(FALLBACK_SUBJECTS);
   const [questionsBySubject, setQuestionsBySubject] = useState(FALLBACK_QUESTIONS_BY_SLUG);
   const [selectedSubjectId, setSelectedSubjectId] = useState(FALLBACK_SUBJECTS[0]._id);
+  const [questionFlags, setQuestionFlags] = useState(() => readLocalJson(LOCAL_FLAGS_KEY, {}));
+  const [examHistory, setExamHistory] = useState(() => readLocalJson(LOCAL_HISTORY_KEY, []));
 
   const activeSubjectId = subjects.some((s) => s._id === selectedSubjectId)
     ? selectedSubjectId
     : subjects[0]?._id || null;
 
-  const questions = activeSubjectId ? questionsBySubject[activeSubjectId] || [] : [];
+  const rawQuestions = activeSubjectId ? questionsBySubject[activeSubjectId] || [] : [];
+  const questions = rawQuestions.map((q) => {
+    const key = `${activeSubjectId}:${q._id || q.id}`;
+    const flags = questionFlags[key] || {};
+    return {
+      ...q,
+      isBookmarked: !!flags.isBookmarked,
+      isWrong: !!flags.isWrong,
+    };
+  });
 
   const createSubject = useCallback(async (name, code = '') => {
     const trimmed = name.trim();
@@ -110,6 +133,66 @@ export function SubjectProviderFallback({ children }) {
     });
   }, []);
 
+  const toggleBookmark = useCallback(
+    async (questionIdOrKey) => {
+      const key = `${activeSubjectId}:${questionIdOrKey}`;
+      setQuestionFlags((prev) => {
+        const cur = prev[key] || {};
+        const next = { ...prev, [key]: { ...cur, isBookmarked: !cur.isBookmarked } };
+        localStorage.setItem(LOCAL_FLAGS_KEY, JSON.stringify(next));
+        return next;
+      });
+    },
+    [activeSubjectId]
+  );
+
+  const updateWrongQuestions = useCallback(
+    async (wrongIds = [], resolvedIds = []) => {
+      if (wrongIds.length === 0 && resolvedIds.length === 0) return;
+      setQuestionFlags((prev) => {
+        const next = { ...prev };
+        for (const qId of wrongIds) {
+          const key = `${activeSubjectId}:${qId}`;
+          next[key] = { ...(next[key] || {}), isWrong: true };
+        }
+        for (const qId of resolvedIds) {
+          const key = `${activeSubjectId}:${qId}`;
+          next[key] = { ...(next[key] || {}), isWrong: false };
+        }
+        localStorage.setItem(LOCAL_FLAGS_KEY, JSON.stringify(next));
+        return next;
+      });
+    },
+    [activeSubjectId]
+  );
+
+  const recordExamResult = useCallback(
+    async ({ mode, correctCount, totalCount, durationSeconds }) => {
+      const subject = subjects.find((s) => s._id === activeSubjectId);
+      const entry = {
+        _id: `hist-${Date.now()}`,
+        subjectId: activeSubjectId,
+        subjectName: subject?.name || 'Môn học',
+        mode,
+        correctCount,
+        totalCount,
+        durationSeconds,
+        createdAt: Date.now(),
+      };
+      setExamHistory((prev) => {
+        const next = [entry, ...prev].slice(0, 200);
+        localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(next));
+        return next;
+      });
+    },
+    [subjects, activeSubjectId]
+  );
+
+  const clearExamHistory = useCallback(async () => {
+    setExamHistory([]);
+    localStorage.removeItem(LOCAL_HISTORY_KEY);
+  }, []);
+
   return (
     <SubjectContext.Provider
       value={{
@@ -128,6 +211,11 @@ export function SubjectProviderFallback({ children }) {
         createQuestion,
         updateQuestion,
         deleteQuestion,
+        toggleBookmark,
+        updateWrongQuestions,
+        examHistory,
+        recordExamResult,
+        clearExamHistory,
       }}
     >
       {children}
@@ -137,6 +225,8 @@ export function SubjectProviderFallback({ children }) {
 
 export function SubjectProviderConvex({ children }) {
   const convexSubjects = useQuery(anyApi.subjects.list);
+  const convexHistory = useQuery(anyApi.examHistory.list);
+
   const upsertSubject = useMutation(anyApi.seed.upsertSubject);
   const seedQuestionsForSubject = useMutation(anyApi.seed.seedQuestionsForSubject);
 
@@ -147,6 +237,11 @@ export function SubjectProviderConvex({ children }) {
   const createQuestionMut = useMutation(anyApi.questions.create);
   const updateQuestionMut = useMutation(anyApi.questions.update);
   const deleteQuestionMut = useMutation(anyApi.questions.remove);
+  const toggleBookmarkMut = useMutation(anyApi.questions.toggleBookmark);
+  const updateWrongStatusMut = useMutation(anyApi.questions.updateWrongStatus);
+
+  const recordHistoryMut = useMutation(anyApi.examHistory.record);
+  const clearHistoryMut = useMutation(anyApi.examHistory.clearAll);
 
   const [selectedSubjectId, setSelectedSubjectId] = useState(null);
   const [seeding, setSeeding] = useState(false);
@@ -266,6 +361,43 @@ export function SubjectProviderConvex({ children }) {
     [deleteQuestionMut]
   );
 
+  const toggleBookmark = useCallback(
+    async (questionId) => {
+      if (!hasConvexSubjects) return;
+      return await toggleBookmarkMut({ questionId });
+    },
+    [hasConvexSubjects, toggleBookmarkMut]
+  );
+
+  const updateWrongQuestions = useCallback(
+    async (wrongIds = [], resolvedIds = []) => {
+      if (!hasConvexSubjects) return;
+      if (wrongIds.length === 0 && resolvedIds.length === 0) return;
+      return await updateWrongStatusMut({ wrongIds, resolvedIds });
+    },
+    [hasConvexSubjects, updateWrongStatusMut]
+  );
+
+  const recordExamResult = useCallback(
+    async ({ mode, correctCount, totalCount, durationSeconds }) => {
+      if (!hasConvexSubjects || !activeSubjectId) return;
+      const subject = subjects.find((s) => s._id === activeSubjectId);
+      return await recordHistoryMut({
+        subjectId: activeSubjectId,
+        subjectName: subject?.name || 'Môn học',
+        mode,
+        correctCount,
+        totalCount,
+        durationSeconds,
+      });
+    },
+    [hasConvexSubjects, activeSubjectId, subjects, recordHistoryMut]
+  );
+
+  const clearExamHistory = useCallback(async () => {
+    return await clearHistoryMut({});
+  }, [clearHistoryMut]);
+
   const needsSeed =
     Array.isArray(convexSubjects) &&
     (convexSubjects.length < SUBJECT_SEED_LIST.length ||
@@ -289,6 +421,11 @@ export function SubjectProviderConvex({ children }) {
         createQuestion,
         updateQuestion,
         deleteQuestion,
+        toggleBookmark,
+        updateWrongQuestions,
+        examHistory: convexHistory || [],
+        recordExamResult,
+        clearExamHistory,
       }}
     >
       {children}

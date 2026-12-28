@@ -1,20 +1,27 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
 import QuestionCard from '../components/exam/QuestionCard';
 import Timer from '../components/exam/Timer';
 import ResultScreen from '../components/exam/ResultScreen';
+import { summarizeExamSubmission } from '../utils/examHelpers';
 
 const QUESTIONS_PER_EXAM = 60;
 const EXAM_DURATION = 40;
 
 export default function FixedPractice() {
   const navigate = useNavigate();
-  const { questions: questionsData, loading } = useSubject();
+  const {
+    questions: questionsData,
+    loading,
+    recordExamResult,
+    updateWrongQuestions,
+  } = useSubject();
   const [selectedExam, setSelectedExam] = useState(null);
   const [userAnswers, setUserAnswers] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const startedAtRef = useRef(0);
 
   const numExams = Math.ceil(questionsData.length / QUESTIONS_PER_EXAM);
 
@@ -29,9 +36,25 @@ export default function FixedPractice() {
   };
 
   const handleSubmit = useCallback(() => {
+    const { correctCount, wrongIds, resolvedIds } = summarizeExamSubmission(
+      currentQuestions,
+      userAnswers
+    );
+    const durationSeconds = startedAtRef.current
+      ? Math.round((Date.now() - startedAtRef.current) / 1000)
+      : undefined;
+
+    recordExamResult({
+      mode: `Luyện Đề ${selectedExam + 1}`,
+      correctCount,
+      totalCount: currentQuestions.length,
+      durationSeconds,
+    });
+    updateWrongQuestions(wrongIds, resolvedIds);
+
     setIsSubmitted(true);
     window.scrollTo(0, 0);
-  }, []);
+  }, [currentQuestions, userAnswers, selectedExam, recordExamResult, updateWrongQuestions]);
 
   if (loading) {
     return <div className="text-center">Đang tải câu hỏi...</div>;
@@ -60,6 +83,7 @@ export default function FixedPractice() {
                 setSelectedExam(i);
                 setUserAnswers({});
                 setIsSubmitted(false);
+                startedAtRef.current = Date.now();
               }}
             >
               <h3 className="menu-title">Đề {i + 1}</h3>
@@ -82,6 +106,7 @@ export default function FixedPractice() {
         onRetry={() => {
           setUserAnswers({});
           setIsSubmitted(false);
+          startedAtRef.current = Date.now();
         }}
         onBackToHome={() => navigate('/')}
       />
