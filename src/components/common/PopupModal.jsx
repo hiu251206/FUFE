@@ -1,4 +1,5 @@
 import { AlertTriangle, CheckCircle2, X } from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function PopupModal({
   isOpen,
@@ -6,13 +7,18 @@ export default function PopupModal({
   variant = 'success', // 'success' | 'danger'
   title,
   message,
-  confirmLabel = 'Xác nhận',
-  cancelLabel = 'Hủy',
+  confirmLabel,
+  cancelLabel,
   loading = false,
   onConfirm,
   onClose,
 }) {
+  const { t } = useLanguage();
+
   if (!isOpen) return null;
+
+  const resolvedConfirmLabel = confirmLabel || t('Xác nhận', 'Confirm');
+  const resolvedCancelLabel = cancelLabel || t('Hủy', 'Cancel');
 
   return (
     <div className="modal-overlay" onClick={loading ? undefined : onClose}>
@@ -49,7 +55,7 @@ export default function PopupModal({
                 onClick={onClose}
                 disabled={loading}
               >
-                {cancelLabel}
+                {resolvedCancelLabel}
               </button>
               <button
                 type="button"
@@ -57,12 +63,12 @@ export default function PopupModal({
                 onClick={onConfirm}
                 disabled={loading}
               >
-                {loading ? 'Đang xử lý...' : confirmLabel}
+                {loading ? t('Đang xử lý...', 'Processing...') : resolvedConfirmLabel}
               </button>
             </>
           ) : (
             <button type="button" className="btn" onClick={onClose}>
-              Đã hiểu
+              {t('Đã hiểu', 'Got it')}
             </button>
           )}
         </div>

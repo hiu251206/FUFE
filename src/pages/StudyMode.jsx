@@ -2,11 +2,15 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import QuestionCard from '../components/exam/QuestionCard';
+import GroupedQuestionSidebar from '../components/exam/GroupedQuestionSidebar';
 import { useSubject } from '../contexts/SubjectContext';
+import { useNavigationGuard } from '../contexts/NavigationGuardContext';
+import { isAnswerCorrect } from '../utils/examHelpers';
 
 export default function StudyMode() {
   const navigate = useNavigate();
-  const { questions: questionsData, loading } = useSubject();
+  const { questions: questionsData, loading, updateWrongQuestions } = useSubject();
+  const { setGuard, requestExit } = useNavigationGuard();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState({});
   const [checkedStates, setCheckedStates] = useState({});
@@ -14,6 +18,12 @@ export default function StudyMode() {
 
   const question = questionsData?.[currentIndex] || null;
   const isChecked = !!checkedStates[currentIndex];
+
+  useEffect(() => {
+    const active = !loading && questionsData && questionsData.length > 0;
+    setGuard(active, 'Bạn đang học dở bài học hiện tại. Bạn có chắc chắn muốn thoát không?');
+    return () => setGuard(false);
+  }, [loading, questionsData, setGuard]);
 
   const goToQuestion = useCallback(
     (nextIndex) => {
@@ -30,13 +40,22 @@ export default function StudyMode() {
       setUserAnswers((prev) => ({ ...prev, [currentIndex]: answers }));
 
       if (questionsData && questionsData.length > 0) {
-        const isMulti = questionsData[currentIndex].correctAnswers.length > 1;
+        const currentQ = questionsData[currentIndex];
+        const isMulti = currentQ.correctAnswers.length > 1;
         if (!isMulti) {
           setCheckedStates((prev) => ({ ...prev, [currentIndex]: true }));
+          const qId = currentQ._id || currentQ.id;
+          if (qId) {
+            if (isAnswerCorrect(answers, currentQ.correctAnswers)) {
+              if (currentQ.isWrong) updateWrongQuestions([], [qId]);
+            } else {
+              updateWrongQuestions([qId], []);
+            }
+          }
         }
       }
     },
-    [currentIndex, questionsData]
+    [currentIndex, questionsData, updateWrongQuestions]
   );
 
   useEffect(() => {
@@ -124,36 +143,20 @@ export default function StudyMode() {
   return (
     <div>
       <div className="flex-between mb-4">
-        <button className="btn btn-secondary" onClick={() => navigate('/')}>
+        <button className="btn btn-secondary" onClick={() => requestExit(() => navigate('/'))}>
           <ArrowLeft size={20} /> Quay lại
         </button>
         <div style={{ fontWeight: 'bold', fontSize: '1.2rem' }}>Chế độ Học (Study Mode)</div>
       </div>
 
       <div className="study-layout">
-        <div className="sidebar-card">
-          <h3 className="mb-4" style={{ textAlign: 'center', fontSize: '1.05rem', fontWeight: 800 }}>
-            Mục lục câu hỏi
-          </h3>
-          <div className="question-nav-grid">
-            {questionsData.map((_, idx) => {
-              const hasAnswered = userAnswers[idx] && userAnswers[idx].length > 0;
-              const isActive = idx === currentIndex;
-              return (
-                <button
-                  key={idx}
-                  className={`nav-btn ${isActive ? 'active' : ''} ${
-                    hasAnswered && !isActive ? 'answered' : ''
-                  }`}
-                  onClick={() => goToQuestion(idx)}
-                  title={`Câu ${idx + 1}`}
-                >
-                  {idx + 1}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <GroupedQuestionSidebar
+          title="Mục lục câu hỏi"
+          questions={questionsData}
+          currentIndex={currentIndex}
+          isAnswered={(_, idx) => !!(userAnswers[idx] && userAnswers[idx].length > 0)}
+          onSelect={goToQuestion}
+        />
 
         <div className="main-content">
           <div className="mb-4 sticky-bar">

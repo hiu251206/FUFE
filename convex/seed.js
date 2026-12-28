@@ -6,6 +6,8 @@ export const upsertSubject = mutation({
     slug: v.string(),
     name: v.string(),
     order: v.number(),
+    examQuestionCount: v.optional(v.number()),
+    examDurationMinutes: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     const existing = await ctx.db
@@ -21,6 +23,8 @@ export const upsertSubject = mutation({
       slug: args.slug,
       name: args.name,
       order: args.order,
+      examQuestionCount: args.examQuestionCount ?? 60,
+      examDurationMinutes: args.examDurationMinutes ?? args.examQuestionCount ?? 60,
     });
   },
 });

@@ -1,12 +1,28 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { authTables } from "@convex-dev/auth/server";
 
 export default defineSchema({
+  ...authTables,
+
+  users: defineTable({
+    name: v.optional(v.string()),
+    image: v.optional(v.string()),
+    email: v.optional(v.string()),
+    emailVerificationTime: v.optional(v.number()),
+    phone: v.optional(v.string()),
+    phoneVerificationTime: v.optional(v.number()),
+    isAnonymous: v.optional(v.boolean()),
+    role: v.optional(v.union(v.literal("admin"), v.literal("user"))),
+  }).index("email", ["email"]),
+
   subjects: defineTable({
     slug: v.string(),
     name: v.string(),
     code: v.optional(v.string()),
     order: v.number(),
+    examQuestionCount: v.optional(v.number()),
+    examDurationMinutes: v.optional(v.number()),
   })
     .index("by_slug", ["slug"])
     .index("by_order", ["order"]),
@@ -18,5 +34,31 @@ export default defineSchema({
     options: v.array(v.string()),
     correctAnswers: v.array(v.string()),
     explanation: v.optional(v.string()),
+    isBookmarked: v.optional(v.boolean()),
+    isWrong: v.optional(v.boolean()),
   }).index("by_subject", ["subjectId", "questionNumber"]),
+
+  userQuestionProgress: defineTable({
+    userId: v.id("users"),
+    subjectId: v.id("subjects"),
+    questionId: v.id("questions"),
+    isBookmarked: v.optional(v.boolean()),
+    isWrong: v.optional(v.boolean()),
+  })
+    .index("by_user_subject", ["userId", "subjectId"])
+    .index("by_user_question", ["userId", "questionId"]),
+
+  examHistory: defineTable({
+    userId: v.optional(v.id("users")),
+    subjectId: v.id("subjects"),
+    subjectName: v.string(),
+    mode: v.string(),
+    correctCount: v.number(),
+    totalCount: v.number(),
+    durationSeconds: v.optional(v.number()),
+    createdAt: v.number(),
+  })
+    .index("by_created", ["createdAt"])
+    .index("by_user", ["userId", "createdAt"])
+    .index("by_subject", ["subjectId", "createdAt"]),
 });

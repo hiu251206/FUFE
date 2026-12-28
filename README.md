@@ -24,11 +24,11 @@
 
 ## Tính năng chính
 
-### 5 chế độ học & luyện thi
+### Các chế độ học & luyện thi
 1. **Chế độ Học (`/study`):** Làm từng câu, xem đáp án đúng và giải thích ngay lập tức; có mục lục điều hướng nhanh và phím tắt (`←/→`, `↑/↓`, `Enter`, `1-5`/`A-E`, `Space`).
-2. **Học Tự Động (`/auto-study`):** Tự động đếm ngược đọc câu hỏi (`20s`) và hiển thị đáp án/giải thích (`30s`), tùy chỉnh thời gian, tạm dừng/tiếp tục.
+2. **Ôn Câu Sai & Đánh Dấu (`/review`):** Ôn lại các câu đã đánh dấu hoặc từng trả lời sai.
 3. **Luyện Đề Cố Định (`/practice-fixed`):** Chia ngân hàng câu hỏi thành các đề cố định (`60 câu/đề`), thời gian làm bài `40 phút`.
-4. **Luyện Không Giới Hạn (`/practice-untimed`):** Không giới hạn thời gian, hoàn thành toàn bộ câu hỏi trong môn học trước khi nộp bài.
+4. **Luyện Không Giới Hạn (`/practice-untimed`):** Không giới hạn thời gian làm bài.
 5. **Đề Ngẫu Nhiên (`/practice-random`):** Trộn ngẫu nhiên `60 câu`, thời gian làm bài `30 phút`.
 
 ### Quản lý dữ liệu (CRUD) & Giao diện
@@ -58,7 +58,7 @@ fufe/
     ├── constants/                 # Danh sách môn học & cấu hình seed/fallback
     ├── contexts/                  # SubjectContext (Convex + fallback cục bộ)
     ├── data/                      # Bộ câu hỏi JSON cục bộ
-    ├── pages/                     # Home, StudyMode, AutoStudyMode, Fixed/Untimed/RandomPractice, ManageQuestions
+    ├── pages/                     # Home, StudyMode, ReviewMode, Fixed/Untimed/RandomPractice, ManageQuestions, Analytics
     ├── styles/                    # index.css (Light/Dark theme & layout)
     ├── utils/                     # examHelpers.js
     ├── App.jsx

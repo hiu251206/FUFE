@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Plus, Trash2, X } from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 function stripOptionPrefix(opt) {
   return opt.replace(/^[A-Z]\.\s*/, '');
@@ -18,6 +19,7 @@ export default function QuestionModal({
   onSubmit,
   onClose,
 }) {
+  const { t } = useLanguage();
   const isEdit = !!question;
   const [text, setText] = useState(question?.text || '');
   const [options, setOptions] = useState(() => buildInitialOptions(question));
@@ -60,7 +62,7 @@ export default function QuestionModal({
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!text.trim()) {
-      setError('Vui lòng nhập nội dung câu hỏi.');
+      setError(t('Vui lòng nhập nội dung câu hỏi.', 'Please enter the question text.'));
       return;
     }
 
@@ -72,7 +74,7 @@ export default function QuestionModal({
       .filter((item) => item.body.length > 0);
 
     if (formattedOptions.length < 2) {
-      setError('Cần ít nhất 2 đáp án có nội dung.');
+      setError(t('Cần ít nhất 2 đáp án có nội dung.', 'At least 2 non-empty options are required.'));
       return;
     }
 
@@ -80,7 +82,7 @@ export default function QuestionModal({
     const filteredCorrect = correctAnswers.filter((l) => validLetters.includes(l));
 
     if (filteredCorrect.length === 0) {
-      setError('Vui lòng chọn ít nhất 1 đáp án đúng.');
+      setError(t('Vui lòng chọn ít nhất 1 đáp án đúng.', 'Please select at least 1 correct answer.'));
       return;
     }
 
@@ -119,7 +121,7 @@ export default function QuestionModal({
       >
         <div className="flex-between mb-4">
           <h2 style={{ fontSize: '1.2rem', fontWeight: 800 }}>
-            {isEdit ? 'Chỉnh sửa câu hỏi' : 'Thêm câu hỏi mới'}
+            {isEdit ? t('Chỉnh sửa câu hỏi', 'Edit Question') : t('Thêm câu hỏi mới', 'Add New Question')}
           </h2>
           {!saving && (
             <button className="btn-close" onClick={onClose} type="button">
@@ -130,11 +132,11 @@ export default function QuestionModal({
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label className="form-label">Nội dung câu hỏi</label>
+            <label className="form-label">{t('Nội dung câu hỏi', 'Question Text')}</label>
             <textarea
               className="form-textarea"
               rows={3}
-              placeholder="Nhập nội dung câu hỏi..."
+              placeholder={t('Nhập nội dung câu hỏi...', 'Enter question text...')}
               value={text}
               onChange={(e) => setText(e.target.value)}
             />
@@ -143,7 +145,7 @@ export default function QuestionModal({
           <div className="form-group">
             <div className="flex-between" style={{ marginBottom: '0.5rem' }}>
               <label className="form-label" style={{ marginBottom: 0 }}>
-                Các đáp án (tích chọn đáp án đúng)
+                {t('Các đáp án (tích chọn đáp án đúng)', 'Options (check correct answers)')}
               </label>
               {options.length < 6 && (
                 <button
@@ -151,7 +153,7 @@ export default function QuestionModal({
                   className="btn btn-secondary btn-sm"
                   onClick={addOption}
                 >
-                  <Plus size={14} /> Thêm đáp án
+                  <Plus size={14} /> {t('Thêm đáp án', 'Add Option')}
                 </button>
               )}
             </div>
@@ -196,11 +198,11 @@ export default function QuestionModal({
           </div>
 
           <div className="form-group">
-            <label className="form-label">Giải thích (tùy chọn)</label>
+            <label className="form-label">{t('Giải thích (tùy chọn)', 'Explanation (optional)')}</label>
             <textarea
               className="form-textarea"
               rows={3}
-              placeholder="Nhập giải thích cho đáp án đúng..."
+              placeholder={t('Nhập giải thích cho đáp án đúng...', 'Enter explanation...')}
               value={explanation}
               onChange={(e) => setExplanation(e.target.value)}
             />
@@ -215,10 +217,14 @@ export default function QuestionModal({
               onClick={onClose}
               disabled={saving}
             >
-              Hủy
+              {t('Hủy', 'Cancel')}
             </button>
             <button type="submit" className="btn" disabled={saving}>
-              {saving ? 'Đang lưu...' : isEdit ? 'Lưu câu hỏi' : 'Thêm câu hỏi'}
+              {saving
+                ? t('Đang lưu...', 'Saving...')
+                : isEdit
+                ? t('Lưu câu hỏi', 'Save Question')
+                : t('Thêm câu hỏi', 'Add Question')}
             </button>
           </div>
         </form>
