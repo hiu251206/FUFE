@@ -63,4 +63,23 @@ export default defineSchema({
     .index("by_created", ["createdAt"])
     .index("by_user", ["userId", "createdAt"])
     .index("by_subject", ["subjectId", "createdAt"]),
+
+  plans: defineTable({
+    code: v.string(),
+    nameVi: v.string(),
+    nameEn: v.string(),
+    descriptionVi: v.optional(v.string()),
+    descriptionEn: v.optional(v.string()),
+    priceMonthly: v.number(),
+    features: v.object({
+      study: v.boolean(),
+      review: v.boolean(),
+      fixedPractice: v.boolean(),
+      untimedPractice: v.boolean(),
+      randomPractice: v.boolean(),
+    }),
+    isPopular: v.optional(v.boolean()),
+    isActive: v.boolean(),
+    order: v.number(),
+  }).index("by_order", ["order"]),
 });

@@ -13,6 +13,7 @@ import type * as emailActions from "../emailActions.js";
 import type * as examHistory from "../examHistory.js";
 import type * as http from "../http.js";
 import type * as lib_authHelpers from "../lib/authHelpers.js";
+import type * as plans from "../plans.js";
 import type * as questions from "../questions.js";
 import type * as seed from "../seed.js";
 import type * as subjects from "../subjects.js";
@@ -30,6 +31,7 @@ declare const fullApi: ApiFromModules<{
   examHistory: typeof examHistory;
   http: typeof http;
   "lib/authHelpers": typeof lib_authHelpers;
+  plans: typeof plans;
   questions: typeof questions;
   seed: typeof seed;
   subjects: typeof subjects;

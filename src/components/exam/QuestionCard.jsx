@@ -2,6 +2,7 @@ import { Bookmark } from 'lucide-react';
 import FormattedContent from '../common/FormattedContent';
 import { getOptionLetter } from '../../utils/examHelpers';
 import { useSubject } from '../../contexts/SubjectContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function QuestionCard({
   question,
@@ -13,6 +14,7 @@ export default function QuestionCard({
   hideSelectionUI = false,
 }) {
   const { toggleBookmark } = useSubject();
+  const { t } = useLanguage();
   const isMulti = question.correctAnswers.length > 1;
   const isBookmarked = !!question.isBookmarked;
 
@@ -37,9 +39,11 @@ export default function QuestionCard({
           className="title"
           style={{ fontSize: '1.15rem', marginBottom: 0, fontWeight: 700, lineHeight: 1.55, flex: 1 }}
         >
-          <span className="question-badge">Câu {index + 1}</span>
+          <span className="question-badge">
+            {t('Câu', 'Question')} {index + 1}
+          </span>
           {question.isWrong && (
-            <span className="question-wrong-pill">Hay sai</span>
+            <span className="question-wrong-pill">{t('Hay sai', 'Often Wrong')}</span>
           )}
           <FormattedContent text={question.text} />
         </h3>
@@ -48,8 +52,8 @@ export default function QuestionCard({
           type="button"
           className={`bookmark-btn ${isBookmarked ? 'active' : ''}`}
           onClick={() => toggleBookmark(question._id || question.id)}
-          title={isBookmarked ? 'Bỏ đánh dấu' : 'Đánh dấu để ôn lại sau'}
-          aria-label={isBookmarked ? 'Bỏ đánh dấu' : 'Đánh dấu câu hỏi'}
+          title={isBookmarked ? t('Bỏ đánh dấu', 'Remove bookmark') : t('Đánh dấu để ôn lại sau', 'Bookmark for review')}
+          aria-label={isBookmarked ? t('Bỏ đánh dấu', 'Remove bookmark') : t('Đánh dấu câu hỏi', 'Bookmark question')}
         >
           <Bookmark size={18} fill={isBookmarked ? 'currentColor' : 'none'} />
         </button>
@@ -105,7 +109,7 @@ export default function QuestionCard({
 
       {showFeedback && question.explanation && (
         <div className="explanation">
-          <strong>Giải thích:</strong>
+          <strong>{t('Giải thích:', 'Explanation:')}</strong>
           <div style={{ marginTop: '0.5rem' }}>
             <FormattedContent text={question.explanation} />
           </div>

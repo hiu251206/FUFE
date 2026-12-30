@@ -1,10 +1,13 @@
+import { useLanguage } from '../../contexts/LanguageContext';
+
 export default function GroupedQuestionSidebar({
-  title = 'Mục lục câu hỏi',
+  title,
   questions,
   currentIndex,
   isAnswered,
   onSelect,
 }) {
+  const { t } = useLanguage();
   const singleItems = [];
   const multiItems = [];
 
@@ -20,7 +23,7 @@ export default function GroupedQuestionSidebar({
     if (items.length === 0) {
       return (
         <p className="text-muted" style={{ fontSize: '0.82rem', padding: '0.25rem 0' }}>
-          Không có câu hỏi nào.
+          {t('Không có câu hỏi nào.', 'No questions.')}
         </p>
       );
     }
@@ -40,7 +43,7 @@ export default function GroupedQuestionSidebar({
                 answered && !isActive ? 'answered' : ''
               } ${isBookmarked && !isActive ? 'bookmarked' : ''}`}
               onClick={() => onSelect(idx)}
-              title={`Câu ${idx + 1}${isBookmarked ? ' (Đã đánh dấu)' : ''}`}
+              title={`${t('Câu', 'Question')} ${idx + 1}`}
             >
               {idx + 1}
             </button>
@@ -53,13 +56,13 @@ export default function GroupedQuestionSidebar({
   return (
     <aside className="sidebar-card">
       <h3 className="mb-4" style={{ textAlign: 'center', fontSize: '1.05rem', fontWeight: 800 }}>
-        {title}
+        {title || t('Mục lục câu hỏi', 'Question Index')}
       </h3>
 
       <div className="question-nav-scroll">
         <div className="nav-group-section">
           <div className="nav-group-header">
-            <span>Chọn 1 đáp án</span>
+            <span>{t('Chọn 1 đáp án', 'Single Choice')}</span>
             <span className="nav-group-count">{singleItems.length}</span>
           </div>
           {renderGrid(singleItems)}
@@ -67,7 +70,7 @@ export default function GroupedQuestionSidebar({
 
         <div className="nav-group-section">
           <div className="nav-group-header">
-            <span>Chọn nhiều đáp án</span>
+            <span>{t('Chọn nhiều đáp án', 'Multiple Choice')}</span>
             <span className="nav-group-count">{multiItems.length}</span>
           </div>
           {renderGrid(multiItems)}

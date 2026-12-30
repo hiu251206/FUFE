@@ -4,12 +4,14 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import QuestionCard from '../components/exam/QuestionCard';
 import GroupedQuestionSidebar from '../components/exam/GroupedQuestionSidebar';
 import { useSubject } from '../contexts/SubjectContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import { isAnswerCorrect } from '../utils/examHelpers';
 
 export default function StudyMode() {
   const navigate = useNavigate();
   const { questions: questionsData, loading, updateWrongQuestions } = useSubject();
+  const { t } = useLanguage();
   const { setGuard, requestExit } = useNavigationGuard();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState({});
@@ -21,9 +23,15 @@ export default function StudyMode() {
 
   useEffect(() => {
     const active = !loading && questionsData && questionsData.length > 0;
-    setGuard(active, 'Bạn đang học dở bài học hiện tại. Bạn có chắc chắn muốn thoát không?');
+    setGuard(
+      active,
+      t(
+        'Bạn đang học dở bài học hiện tại. Bạn có chắc chắn muốn thoát không?',
+        'You are in the middle of a study session. Are you sure you want to exit?'
+      )
+    );
     return () => setGuard(false);
-  }, [loading, questionsData, setGuard]);
+  }, [loading, questionsData, setGuard, t]);
 
   const goToQuestion = useCallback(
     (nextIndex) => {
@@ -133,25 +141,29 @@ export default function StudyMode() {
   }, [currentIndex, isChecked, question, questionsData, userAnswers, focusedOptionIndex, handleAnswerChange, goToQuestion]);
 
   if (loading) {
-    return <div className="text-center">Đang tải câu hỏi...</div>;
+    return <div className="text-center">{t('Đang tải câu hỏi...', 'Loading questions...')}</div>;
   }
 
   if (!questionsData || questionsData.length === 0) {
-    return <div className="text-center">Không có dữ liệu câu hỏi cho môn học này.</div>;
+    return (
+      <div className="text-center">
+        {t('Không có dữ liệu câu hỏi cho môn học này.', 'No questions available for this subject.')}
+      </div>
+    );
   }
 
   return (
     <div>
       <div className="flex-between mb-4">
         <button className="btn btn-secondary" onClick={() => requestExit(() => navigate('/'))}>
-          <ArrowLeft size={20} /> Quay lại
+          <ArrowLeft size={20} /> {t('Quay lại', 'Back')}
         </button>
-        <div style={{ fontWeight: 'bold', fontSize: '1.2rem' }}>Chế độ Học (Study Mode)</div>
+        <div style={{ fontWeight: 'bold', fontSize: '1.2rem' }}>{t('Tự học', 'Study Mode')}</div>
       </div>
 
       <div className="study-layout">
         <GroupedQuestionSidebar
-          title="Mục lục câu hỏi"
+          title={t('Mục lục câu hỏi', 'Question Index')}
           questions={questionsData}
           currentIndex={currentIndex}
           isAnswered={(_, idx) => !!(userAnswers[idx] && userAnswers[idx].length > 0)}
@@ -162,10 +174,11 @@ export default function StudyMode() {
           <div className="mb-4 sticky-bar">
             <div className="flex-between">
               <span className="count-pill">
-                Câu {currentIndex + 1} / {questionsData.length}
+                {t('Câu', 'Question')} {currentIndex + 1} / {questionsData.length}
               </span>
               <span className="text-muted" style={{ fontSize: '0.88rem', fontWeight: 600 }}>
-                Đã trả lời: {Object.keys(userAnswers).filter((k) => userAnswers[k].length > 0).length}
+                {t('Đã trả lời:', 'Answered:')}{' '}
+                {Object.keys(userAnswers).filter((k) => userAnswers[k].length > 0).length}
               </span>
             </div>
             <div className="progress-track">
@@ -192,7 +205,7 @@ export default function StudyMode() {
                 className="btn btn-pastel-blue"
                 onClick={() => setCheckedStates((prev) => ({ ...prev, [currentIndex]: true }))}
               >
-                <Check size={20} /> Kiểm tra đáp án
+                <Check size={20} /> {t('Kiểm tra đáp án', 'Check Answer')}
               </button>
             </div>
           )}
@@ -203,7 +216,7 @@ export default function StudyMode() {
               onClick={() => goToQuestion(currentIndex - 1)}
               disabled={currentIndex === 0}
             >
-              <ChevronLeft size={20} /> Câu trước
+              <ChevronLeft size={20} /> {t('Câu trước', 'Previous')}
             </button>
 
             <button
@@ -211,7 +224,7 @@ export default function StudyMode() {
               onClick={() => goToQuestion(currentIndex + 1)}
               disabled={currentIndex === questionsData.length - 1}
             >
-              Câu tiếp <ChevronRight size={20} />
+              {t('Câu tiếp', 'Next')} <ChevronRight size={20} />
             </button>
           </div>
         </div>
