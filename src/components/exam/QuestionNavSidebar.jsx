@@ -1,4 +1,7 @@
+import { useLanguage } from '../../contexts/LanguageContext';
+
 export default function QuestionNavSidebar({ questions, userAnswers }) {
+  const { t } = useLanguage();
   const answeredCount = questions.filter(
     (_, idx) => userAnswers[idx] && userAnswers[idx].length > 0
   ).length;
@@ -13,7 +16,9 @@ export default function QuestionNavSidebar({ questions, userAnswers }) {
   return (
     <aside className="sidebar-card">
       <div className="flex-between mb-4">
-        <h3 style={{ fontSize: '1.02rem', fontWeight: 800 }}>Mục lục câu hỏi</h3>
+        <h3 style={{ fontSize: '1.02rem', fontWeight: 800 }}>
+          {t('Mục lục câu hỏi', 'Question Index')}
+        </h3>
         <span className="count-pill">
           {answeredCount}/{questions.length}
         </span>
@@ -30,7 +35,7 @@ export default function QuestionNavSidebar({ questions, userAnswers }) {
                 isBookmarked ? 'bookmarked' : ''
               }`}
               onClick={() => scrollToQuestion(idx)}
-              title={`Đi tới câu ${idx + 1}${isBookmarked ? ' (Đã đánh dấu)' : ''}`}
+              title={`${t('Đi tới câu', 'Go to question')} ${idx + 1}`}
             >
               {idx + 1}
             </button>

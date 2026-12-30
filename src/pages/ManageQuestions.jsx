@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Plus, Pencil, Trash2, Search, CheckCircle2 } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import FormattedContent from '../components/common/FormattedContent';
 import QuestionModal from '../components/common/QuestionModal';
 import PopupModal from '../components/common/PopupModal';
@@ -20,6 +21,7 @@ export default function ManageQuestions() {
   } = useSubject();
 
   const currentSubject = subjects.find((s) => s._id === selectedSubjectId);
+  const { t } = useLanguage();
 
   const [searchTerm, setSearchTerm] = useState('');
   const [questionModal, setQuestionModal] = useState({ open: false, question: null });
@@ -44,16 +46,22 @@ export default function ManageQuestions() {
       setQuestionModal({ open: false, question: null });
       setStatusPopup({
         open: true,
-        title: 'Đã cập nhật câu hỏi',
-        message: 'Nội dung câu hỏi và đáp án đã được lưu thành công.',
+        title: t('Đã cập nhật câu hỏi', 'Question Updated'),
+        message: t(
+          'Nội dung câu hỏi và đáp án đã được lưu thành công.',
+          'The question content and answers have been saved successfully.'
+        ),
       });
     } else {
       await createQuestion(selectedSubjectId, formData);
       setQuestionModal({ open: false, question: null });
       setStatusPopup({
         open: true,
-        title: 'Đã thêm câu hỏi mới',
-        message: 'Câu hỏi mới đã được thêm vào ngân hàng đề của môn học.',
+        title: t('Đã thêm câu hỏi mới', 'New Question Added'),
+        message: t(
+          'Câu hỏi mới đã được thêm vào ngân hàng đề của môn học.',
+          'The new question has been added to the subject question bank.'
+        ),
       });
     }
   };
@@ -66,8 +74,11 @@ export default function ManageQuestions() {
       setDeleteTarget(null);
       setStatusPopup({
         open: true,
-        title: 'Đã xóa câu hỏi',
-        message: 'Câu hỏi đã được xóa khỏi môn học thành công.',
+        title: t('Đã xóa câu hỏi', 'Question Deleted'),
+        message: t(
+          'Câu hỏi đã được xóa khỏi môn học thành công.',
+          'The question has been removed from the subject.'
+        ),
       });
     } finally {
       setDeleting(false);
@@ -77,9 +88,9 @@ export default function ManageQuestions() {
   if (!currentSubject) {
     return (
       <div className="card text-center">
-        <p className="mb-4">Không tìm thấy môn học đang chọn.</p>
+        <p className="mb-4">{t('Không tìm thấy môn học đang chọn.', 'Selected subject not found.')}</p>
         <button className="btn" onClick={() => navigate('/')}>
-          Về trang chủ
+          {t('Về trang chủ', 'Back to Home')}
         </button>
       </div>
     );
@@ -90,12 +101,12 @@ export default function ManageQuestions() {
       <div className="flex-between mb-4 sticky-bar">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button className="btn btn-secondary" onClick={() => navigate('/')}>
-            <ArrowLeft size={18} /> Quay lại
+            <ArrowLeft size={18} /> {t('Quay lại', 'Back')}
           </button>
           <div>
             <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>{currentSubject.name}</div>
             <div className="text-muted" style={{ fontSize: '0.82rem' }}>
-              Quản lý chi tiết từng câu hỏi & đáp án
+              {t('Quản lý chi tiết từng câu hỏi & đáp án', 'Manage each question & answer in detail')}
             </div>
           </div>
         </div>
@@ -104,7 +115,7 @@ export default function ManageQuestions() {
           className="btn"
           onClick={() => setQuestionModal({ open: true, question: null })}
         >
-          <Plus size={18} /> Thêm câu hỏi mới
+          <Plus size={18} /> {t('Thêm câu hỏi mới', 'Add New Question')}
         </button>
       </div>
 
@@ -115,7 +126,10 @@ export default function ManageQuestions() {
           <input
             type="text"
             className="search-input"
-            placeholder="Tìm kiếm theo nội dung câu hỏi, đáp án hoặc giải thích..."
+            placeholder={t(
+              'Tìm kiếm theo nội dung câu hỏi, đáp án hoặc giải thích...',
+              'Search by question text, options, or explanation...'
+            )}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -125,27 +139,29 @@ export default function ManageQuestions() {
               className="btn btn-secondary btn-sm"
               onClick={() => setSearchTerm('')}
             >
-              Xóa lọc
+              {t('Xóa lọc', 'Clear Filter')}
             </button>
           )}
         </div>
       </div>
 
       {loading ? (
-        <div className="card text-center">Đang tải danh sách câu hỏi...</div>
+        <div className="card text-center">
+          {t('Đang tải danh sách câu hỏi...', 'Loading questions...')}
+        </div>
       ) : filteredQuestions.length === 0 ? (
         <div className="card text-center">
           <p className="text-muted mb-4">
             {questions.length === 0
-              ? 'Môn học này chưa có câu hỏi nào.'
-              : 'Không tìm thấy câu hỏi nào khớp với từ khóa.'}
+              ? t('Môn học này chưa có câu hỏi nào.', 'This subject has no questions yet.')
+              : t('Không tìm thấy câu hỏi nào khớp với từ khóa.', 'No questions match your search.')}
           </p>
           {questions.length === 0 && (
             <button
               className="btn"
               onClick={() => setQuestionModal({ open: true, question: null })}
             >
-              <Plus size={18} /> Thêm câu hỏi đầu tiên
+              <Plus size={18} /> {t('Thêm câu hỏi đầu tiên', 'Add First Question')}
             </button>
           )}
         </div>
@@ -155,7 +171,9 @@ export default function ManageQuestions() {
             <article key={q._id || q.id} className="card question-block">
               <div className="flex-between mb-4" style={{ alignItems: 'flex-start' }}>
                 <div style={{ flex: 1 }}>
-                  <span className="question-badge">Câu {index + 1}</span>
+                  <span className="question-badge">
+                    {t('Câu', 'Question')} {index + 1}
+                  </span>
                   <span
                     style={{
                       fontSize: '1.08rem',
@@ -173,14 +191,14 @@ export default function ManageQuestions() {
                     className="btn btn-secondary btn-sm"
                     onClick={() => setQuestionModal({ open: true, question: q })}
                   >
-                    <Pencil size={15} /> Sửa
+                    <Pencil size={15} /> {t('Sửa', 'Edit')}
                   </button>
                   <button
                     type="button"
                     className="btn btn-danger-outline btn-sm"
                     onClick={() => setDeleteTarget(q)}
                   >
-                    <Trash2 size={15} /> Xóa
+                    <Trash2 size={15} /> {t('Xóa', 'Delete')}
                   </button>
                 </div>
               </div>
@@ -216,7 +234,7 @@ export default function ManageQuestions() {
 
               {q.explanation && (
                 <div className="explanation" style={{ marginTop: '0.9rem' }}>
-                  <strong>Giải thích:</strong>
+                  <strong>{t('Giải thích:', 'Explanation:')}</strong>
                   <div style={{ marginTop: '0.35rem' }}>
                     <FormattedContent text={q.explanation} />
                   </div>
@@ -241,9 +259,12 @@ export default function ManageQuestions() {
         isOpen={!!deleteTarget}
         mode="confirm"
         variant="danger"
-        title="Xác nhận xóa câu hỏi"
-        message="Bạn có chắc chắn muốn xóa câu hỏi này? Hành động này không thể hoàn tác."
-        confirmLabel="Xóa câu hỏi"
+        title={t('Xác nhận xóa câu hỏi', 'Confirm Delete Question')}
+        message={t(
+          'Bạn có chắc chắn muốn xóa câu hỏi này? Hành động này không thể hoàn tác.',
+          'Are you sure you want to delete this question? This action cannot be undone.'
+        )}
+        confirmLabel={t('Xóa câu hỏi', 'Delete Question')}
         loading={deleting}
         onConfirm={handleConfirmDelete}
         onClose={() => setDeleteTarget(null)}

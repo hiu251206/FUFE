@@ -2,6 +2,7 @@ import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import QuestionCard from '../components/exam/QuestionCard';
 import QuestionNavSidebar from '../components/exam/QuestionNavSidebar';
@@ -29,13 +30,20 @@ export default function FixedPractice() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const startedAtRef = useRef(0);
+  const { t } = useLanguage();
   const { setGuard, requestExit } = useNavigationGuard();
 
   useEffect(() => {
     const active = selectedExam !== null && !isSubmitted;
-    setGuard(active, 'Bạn chưa hoàn thành bài kiểm tra. Nếu thoát, kết quả đang làm sẽ không được lưu. Bạn có chắc muốn thoát không?');
+    setGuard(
+      active,
+      t(
+        'Bạn chưa hoàn thành bài kiểm tra. Nếu thoát, kết quả đang làm sẽ không được lưu. Bạn có chắc muốn thoát không?',
+        'You have not finished the exam. If you exit, your current progress will be lost. Are you sure you want to exit?'
+      )
+    );
     return () => setGuard(false);
-  }, [selectedExam, isSubmitted, setGuard]);
+  }, [selectedExam, isSubmitted, setGuard, t]);
 
   const numExams = Math.ceil(questionsData.length / questionsPerExam);
 
@@ -85,11 +93,15 @@ export default function FixedPractice() {
   };
 
   if (loading) {
-    return <div className="text-center">Đang tải câu hỏi...</div>;
+    return <div className="text-center">{t('Đang tải câu hỏi...', 'Loading questions...')}</div>;
   }
 
   if (!questionsData || questionsData.length === 0) {
-    return <div className="text-center">Không có dữ liệu câu hỏi cho môn học này.</div>;
+    return (
+      <div className="text-center">
+        {t('Không có dữ liệu câu hỏi cho môn học này.', 'No questions available for this subject.')}
+      </div>
+    );
   }
 
   if (selectedExam === null) {
@@ -97,14 +109,20 @@ export default function FixedPractice() {
       <div>
         <div className="flex-between mb-4">
           <button className="btn btn-secondary" onClick={() => navigate('/')}>
-            <ArrowLeft size={20} /> Quay lại
+            <ArrowLeft size={20} /> {t('Quay lại', 'Back')}
           </button>
         </div>
 
-        <h2 className="title text-center mb-4">Chọn Đề Luyện Tập</h2>
+        <h2 className="title text-center mb-4">{t('Chọn Đề Luyện Tập', 'Select Practice Exam')}</h2>
         <p className="text-center text-muted mb-4">
-          Cấu hình môn {activeSubject?.name}: <strong>{questionsPerExam} câu / đề</strong> ·{' '}
-          <strong>{examDuration} phút</strong>
+          {t('Cấu hình môn', 'Subject config')} {activeSubject?.name}:{' '}
+          <strong>
+            {questionsPerExam} {t('câu / đề', 'questions / exam')}
+          </strong>{' '}
+          ·{' '}
+          <strong>
+            {examDuration} {t('phút', 'mins')}
+          </strong>
         </p>
         <div className="menu-grid">
           {Array.from({ length: numExams }).map((_, i) => (
@@ -118,9 +136,11 @@ export default function FixedPractice() {
                 startedAtRef.current = Date.now();
               }}
             >
-              <h3 className="menu-title">Đề {i + 1}</h3>
+              <h3 className="menu-title">
+                {t('Đề', 'Exam')} {i + 1}
+              </h3>
               <p className="text-muted">
-                Câu {i * questionsPerExam + 1} đến{' '}
+                {t('Câu', 'Questions')} {i * questionsPerExam + 1} {t('đến', 'to')}{' '}
                 {Math.min((i + 1) * questionsPerExam, questionsData.length)}
               </p>
             </div>
@@ -161,11 +181,11 @@ export default function FixedPractice() {
                 })
               }
             >
-              <ArrowLeft size={20} /> Quay lại
+              <ArrowLeft size={20} /> {t('Quay lại', 'Back')}
             </button>
 
             <span className="count-pill" style={{ fontSize: '1rem', padding: '0.35rem 1rem' }}>
-              Đề {selectedExam + 1}
+              {t('Đề', 'Exam')} {selectedExam + 1}
             </span>
 
             <Timer initialMinutes={examDuration} onTimeUp={finalizeSubmit} />
@@ -195,7 +215,7 @@ export default function FixedPractice() {
               onClick={handleSubmitClick}
               style={{ fontSize: '1.2rem', padding: '1rem 3rem' }}
             >
-              Nộp Bài
+              {t('Nộp Bài', 'Submit Exam')}
             </button>
           </div>
         </div>
@@ -205,10 +225,13 @@ export default function FixedPractice() {
         isOpen={confirmSubmitOpen}
         mode="confirm"
         variant="danger"
-        title="Còn câu chưa hoàn thành"
-        message={`Bạn còn ${unansweredCount} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`}
-        confirmLabel="Vẫn nộp bài"
-        cancelLabel="Làm tiếp"
+        title={t('Còn câu chưa hoàn thành', 'Unanswered Questions')}
+        message={t(
+          `Bạn còn ${unansweredCount} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`,
+          `You have ${unansweredCount} unanswered question(s). Are you sure you want to submit?`
+        )}
+        confirmLabel={t('Vẫn nộp bài', 'Submit Anyway')}
+        cancelLabel={t('Làm tiếp', 'Keep Working')}
         onConfirm={finalizeSubmit}
         onClose={() => setConfirmSubmitOpen(false)}
       />

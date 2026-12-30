@@ -127,8 +127,11 @@ export default function Home() {
       setSubjectModal({ open: false, mode: 'create', subject: null });
       setStatusPopup({
         open: true,
-        title: 'Đã thêm môn học mới',
-        message: `Môn "${name}" (${examQuestionCount} câu / ${examDurationMinutes} phút) đã được tạo thành công.`,
+        title: t('Đã thêm môn học mới', 'Subject Added'),
+        message: t(
+          `Môn "${name}" (${examQuestionCount} câu / ${examDurationMinutes} phút) đã được tạo thành công.`,
+          `Subject "${name}" (${examQuestionCount} questions / ${examDurationMinutes} mins) has been created.`
+        ),
       });
     } else if (subjectModal.subject) {
       await updateSubject(
@@ -141,8 +144,11 @@ export default function Home() {
       setSubjectModal({ open: false, mode: 'create', subject: null });
       setStatusPopup({
         open: true,
-        title: 'Đã cập nhật môn học',
-        message: `Đã lưu "${code ? `${code} - ` : ''}${name}" (${examQuestionCount} câu / ${examDurationMinutes} phút).`,
+        title: t('Đã cập nhật môn học', 'Subject Updated'),
+        message: t(
+          `Đã lưu "${code ? `${code} - ` : ''}${name}" (${examQuestionCount} câu / ${examDurationMinutes} phút).`,
+          `Saved "${code ? `${code} - ` : ''}${name}" (${examQuestionCount} questions / ${examDurationMinutes} mins).`
+        ),
       });
     }
   };
@@ -156,8 +162,11 @@ export default function Home() {
       setDeleteTarget(null);
       setStatusPopup({
         open: true,
-        title: 'Đã xóa môn học',
-        message: `Môn "${deletedName}" cùng toàn bộ câu hỏi liên quan đã được xóa thành công.`,
+        title: t('Đã xóa môn học', 'Subject Deleted'),
+        message: t(
+          `Môn "${deletedName}" cùng toàn bộ câu hỏi liên quan đã được xóa thành công.`,
+          `Subject "${deletedName}" and all its questions have been deleted.`
+        ),
       });
     } finally {
       setDeleting(false);
@@ -198,14 +207,19 @@ export default function Home() {
           }}
         >
           <div>
-            <strong>Convex chưa có đủ dữ liệu môn học / câu hỏi.</strong>
+            <strong>
+              {t('Convex chưa có đủ dữ liệu môn học / câu hỏi.', 'Convex database needs initial data.')}
+            </strong>
             <p className="text-muted" style={{ fontSize: '0.9rem' }}>
-              Nhấn nút bên cạnh để nạp hoặc bổ sung đầy đủ 6 môn học và bộ câu hỏi lên Convex.
+              {t(
+                'Nhấn nút bên cạnh để nạp hoặc bổ sung đầy đủ 6 môn học và bộ câu hỏi lên Convex.',
+                'Click the button to seed all 6 subjects and questions to Convex.'
+              )}
             </p>
           </div>
           <button className="btn" onClick={seedDatabase} disabled={seeding}>
             <Database size={18} />
-            {seeding ? 'Đang nạp dữ liệu...' : 'Nạp dữ liệu lên Convex'}
+            {seeding ? t('Đang nạp dữ liệu...', 'Seeding data...') : t('Nạp dữ liệu lên Convex', 'Seed Data to Convex')}
           </button>
         </div>
       )}
@@ -252,13 +266,9 @@ export default function Home() {
           <div className="panel-list" onScroll={() => openMenu && setOpenMenu(null)}>
             {filteredSubjects.length === 0 ? (
               <div className="text-center text-muted" style={{ padding: '2rem 0.5rem' }}>
-                {subjects.length === 0 ? (
-                  <>
-                    Chưa có môn học nào. Hãy bấm <strong>+ Thêm môn</strong> để tạo mới.
-                  </>
-                ) : (
-                  'Không tìm thấy môn học phù hợp.'
-                )}
+                {subjects.length === 0
+                  ? t('Chưa có môn học nào.', 'No subjects yet.')
+                  : t('Không tìm thấy môn học phù hợp.', 'No matching subjects found.')}
               </div>
             ) : (
               filteredSubjects.map((subject) => {
@@ -289,7 +299,7 @@ export default function Home() {
                     </div>
 
                     <span className="subject-count-pill">
-                      {subject.questionCount ?? 0} câu
+                      {subject.questionCount ?? 0} {t('câu', 'questions')}
                     </span>
 
                     {isAdmin && (
@@ -378,7 +388,7 @@ export default function Home() {
               navigate('/manage-questions');
             }}
           >
-            <FileText size={15} /> Quản lý câu hỏi
+            <FileText size={15} /> {t('Quản lý câu hỏi', 'Manage Questions')}
           </button>
           <button
             type="button"
@@ -388,7 +398,7 @@ export default function Home() {
               setSubjectModal({ open: true, mode: 'edit', subject: openMenuSubject });
             }}
           >
-            <Pencil size={15} /> Chỉnh sửa môn học
+            <Pencil size={15} /> {t('Chỉnh sửa môn học', 'Edit Subject')}
           </button>
           <button
             type="button"
@@ -398,7 +408,7 @@ export default function Home() {
               setDeleteTarget(openMenuSubject);
             }}
           >
-            <Trash2 size={15} /> Xóa môn học
+            <Trash2 size={15} /> {t('Xóa môn học', 'Delete Subject')}
           </button>
         </div>
       )}

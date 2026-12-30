@@ -9,6 +9,9 @@ export async function requireAuth(ctx) {
   if (!user) {
     throw new Error("Không tìm thấy thông tin tài khoản.");
   }
+  if (user.status === "disabled") {
+    throw new Error("Tài khoản của bạn đã bị vô hiệu hóa.");
+  }
   return { userId, user, role: user.role ?? "user" };
 }
 

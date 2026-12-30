@@ -2,6 +2,7 @@ import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Shuffle, Clock, ListChecks, Play } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import QuestionCard from '../components/exam/QuestionCard';
 import QuestionNavSidebar from '../components/exam/QuestionNavSidebar';
@@ -32,13 +33,20 @@ export default function RandomPractice() {
   const [attemptSeed, setAttemptSeed] = useState(0);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const startedAtRef = useRef(0);
+  const { t } = useLanguage();
   const { setGuard, requestExit } = useNavigationGuard();
 
   useEffect(() => {
     const active = hasStarted && !isSubmitted;
-    setGuard(active, 'Bạn chưa hoàn thành bài kiểm tra. Nếu thoát, kết quả đang làm sẽ không được lưu. Bạn có chắc muốn thoát không?');
+    setGuard(
+      active,
+      t(
+        'Bạn chưa hoàn thành bài kiểm tra. Nếu thoát, kết quả đang làm sẽ không được lưu. Bạn có chắc muốn thoát không?',
+        'You have not finished the exam. If you exit, your current progress will be lost. Are you sure you want to exit?'
+      )
+    );
     return () => setGuard(false);
-  }, [hasStarted, isSubmitted, setGuard]);
+  }, [hasStarted, isSubmitted, setGuard, t]);
 
   const effectiveCount = Math.max(1, Math.min(maxQuestions || 1, Number(questionCountInput) || 1));
   const effectiveDuration = Math.max(1, Math.min(180, Number(durationMinutes) || 1));
@@ -101,11 +109,15 @@ export default function RandomPractice() {
   };
 
   if (loading) {
-    return <div className="text-center">Đang tải câu hỏi...</div>;
+    return <div className="text-center">{t('Đang tải câu hỏi...', 'Loading questions...')}</div>;
   }
 
   if (!questionsData || questionsData.length === 0) {
-    return <div className="text-center">Không có dữ liệu câu hỏi cho môn học này.</div>;
+    return (
+      <div className="text-center">
+        {t('Không có dữ liệu câu hỏi cho môn học này.', 'No questions available for this subject.')}
+      </div>
+    );
   }
 
   if (!hasStarted) {
@@ -113,7 +125,7 @@ export default function RandomPractice() {
       <div>
         <div className="flex-between mb-4">
           <button className="btn btn-secondary" onClick={() => navigate('/')}>
-            <ArrowLeft size={20} /> Quay lại
+            <ArrowLeft size={20} /> {t('Quay lại', 'Back')}
           </button>
         </div>
 
@@ -124,10 +136,13 @@ export default function RandomPractice() {
             </span>
             <div>
               <h2 className="title" style={{ fontSize: '1.4rem', marginBottom: 0 }}>
-                Thiết lập Đề Ngẫu Nhiên
+                {t('Thiết lập Đề Ngẫu Nhiên', 'Random Exam Setup')}
               </h2>
               <p className="text-muted" style={{ fontSize: '0.9rem' }}>
-                Chọn số lượng câu hỏi và thời gian làm bài trước khi bắt đầu
+                {t(
+                  'Chọn số lượng câu hỏi và thời gian làm bài trước khi bắt đầu',
+                  'Choose the number of questions and duration before starting'
+                )}
               </p>
             </div>
           </div>
@@ -138,7 +153,8 @@ export default function RandomPractice() {
               htmlFor="random-question-count"
               style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}
             >
-              <ListChecks size={16} /> Số lượng câu hỏi (tối đa {maxQuestions} câu)
+              <ListChecks size={16} />{' '}
+              {t(`Số lượng câu hỏi (tối đa ${maxQuestions} câu)`, `Number of questions (max ${maxQuestions})`)}
             </label>
 
             <div className="review-filter-pills" style={{ marginBottom: '0.65rem' }}>
@@ -149,7 +165,7 @@ export default function RandomPractice() {
                   className={`filter-pill ${Number(questionCountInput) === preset ? 'active' : ''}`}
                   onClick={() => setQuestionCountInput(preset)}
                 >
-                  {preset} câu
+                  {preset} {t('câu', 'qs')}
                 </button>
               ))}
               <button
@@ -157,7 +173,7 @@ export default function RandomPractice() {
                 className={`filter-pill ${Number(questionCountInput) === maxQuestions ? 'active' : ''}`}
                 onClick={() => setQuestionCountInput(maxQuestions)}
               >
-                Tất cả ({maxQuestions})
+                {t('Tất cả', 'All')} ({maxQuestions})
               </button>
             </div>
 
@@ -178,7 +194,7 @@ export default function RandomPractice() {
               htmlFor="random-duration"
               style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}
             >
-              <Clock size={16} /> Thời gian làm bài (phút)
+              <Clock size={16} /> {t('Thời gian làm bài (phút)', 'Time limit (minutes)')}
             </label>
 
             <div className="review-filter-pills" style={{ marginBottom: '0.65rem' }}>
@@ -189,7 +205,7 @@ export default function RandomPractice() {
                   className={`filter-pill ${Number(durationMinutes) === mins ? 'active' : ''}`}
                   onClick={() => setDurationMinutes(mins)}
                 >
-                  {mins} phút
+                  {mins} {t('phút', 'mins')}
                 </button>
               ))}
             </div>
@@ -207,7 +223,11 @@ export default function RandomPractice() {
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
             <button type="submit" className="btn">
-              <Play size={18} /> Bắt đầu làm bài ({effectiveCount} câu · {effectiveDuration} phút)
+              <Play size={18} />{' '}
+              {t(
+                `Bắt đầu làm bài (${effectiveCount} câu · ${effectiveDuration} phút)`,
+                `Start Exam (${effectiveCount} qs · ${effectiveDuration} mins)`
+              )}
             </button>
           </div>
         </form>
@@ -247,11 +267,11 @@ export default function RandomPractice() {
                 })
               }
             >
-              <ArrowLeft size={20} /> Quay lại
+              <ArrowLeft size={20} /> {t('Quay lại', 'Back')}
             </button>
 
             <span className="count-pill" style={{ fontSize: '1rem', padding: '0.35rem 1rem' }}>
-              Đề Ngẫu Nhiên
+              {t('Đề Ngẫu Nhiên', 'Random Practice')}
             </span>
 
             <Timer key={attemptSeed} initialMinutes={effectiveDuration} onTimeUp={finalizeSubmit} />
@@ -281,7 +301,7 @@ export default function RandomPractice() {
               onClick={handleSubmitClick}
               style={{ fontSize: '1.2rem', padding: '1rem 3rem' }}
             >
-              Nộp Bài
+              {t('Nộp Bài', 'Submit Exam')}
             </button>
           </div>
         </div>
@@ -291,10 +311,13 @@ export default function RandomPractice() {
         isOpen={confirmSubmitOpen}
         mode="confirm"
         variant="danger"
-        title="Còn câu chưa hoàn thành"
-        message={`Bạn còn ${unansweredCount} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`}
-        confirmLabel="Vẫn nộp bài"
-        cancelLabel="Làm tiếp"
+        title={t('Còn câu chưa hoàn thành', 'Unanswered Questions')}
+        message={t(
+          `Bạn còn ${unansweredCount} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`,
+          `You have ${unansweredCount} unanswered question(s). Are you sure you want to submit?`
+        )}
+        confirmLabel={t('Vẫn nộp bài', 'Submit Anyway')}
+        cancelLabel={t('Làm tiếp', 'Keep Working')}
         onConfirm={finalizeSubmit}
         onClose={() => setConfirmSubmitOpen(false)}
       />

@@ -9,6 +9,8 @@ import {
   LogIn,
   LogOut,
   User,
+  Users,
+  Package,
 } from 'lucide-react';
 import { useNavigationGuard } from '../../contexts/NavigationGuardContext';
 import { useSubject } from '../../contexts/SubjectContext';
@@ -219,6 +221,31 @@ export default function Navbar() {
                     >
                       <User size={15} /> {t('Hồ sơ', 'Profile')}
                     </button>
+
+                    {isAdmin && (
+                      <>
+                        <button
+                          type="button"
+                          className="dropdown-item"
+                          onClick={() => {
+                            setUserMenuOpen(false);
+                            navigateWithConfirm('/admin/users');
+                          }}
+                        >
+                          <Users size={15} /> {t('Quản lý người dùng', 'Manage Users')}
+                        </button>
+                        <button
+                          type="button"
+                          className="dropdown-item"
+                          onClick={() => {
+                            setUserMenuOpen(false);
+                            navigateWithConfirm('/admin/plans');
+                          }}
+                        >
+                          <Package size={15} /> {t('Quản lý gói dịch vụ', 'Manage Plans')}
+                        </button>
+                      </>
+                    )}
 
                     <div className="dropdown-divider" />
 

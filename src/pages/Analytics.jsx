@@ -10,6 +10,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import PopupModal from '../components/common/PopupModal';
 
 function formatDateKey(ts) {
@@ -20,15 +21,16 @@ function formatDateKey(ts) {
   return `${y}-${m}-${day}`;
 }
 
-function formatDuration(seconds) {
+function formatDuration(seconds, lang) {
   if (!seconds && seconds !== 0) return '—';
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
-  return `${mins}p ${String(secs).padStart(2, '0')}s`;
+  const minUnit = lang === 'en' ? 'm' : 'p';
+  return `${mins}${minUnit} ${String(secs).padStart(2, '0')}s`;
 }
 
-function formatDateTime(ts) {
-  return new Date(ts).toLocaleString('vi-VN', {
+function formatDateTime(ts, lang) {
+  return new Date(ts).toLocaleString(lang === 'en' ? 'en-US' : 'vi-VN', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -40,6 +42,7 @@ function formatDateTime(ts) {
 export default function Analytics() {
   const navigate = useNavigate();
   const { examHistory, clearExamHistory } = useSubject();
+  const { lang, t } = useLanguage();
   const [confirmClear, setConfirmClear] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [clearedPopup, setClearedPopup] = useState(false);
@@ -103,7 +106,7 @@ export default function Analytics() {
 
       daysList.push({
         key,
-        label: d.toLocaleDateString('vi-VN'),
+        label: d.toLocaleDateString(lang === 'en' ? 'en-US' : 'vi-VN'),
         count,
         level,
       });
@@ -114,7 +117,7 @@ export default function Analytics() {
       weeks.push(daysList.slice(w, w + 7));
     }
     return weeks;
-  }, [examHistory, todayTs]);
+  }, [examHistory, todayTs, lang]);
 
   const recentChartData = useMemo(() => {
     return [...examHistory]
@@ -125,12 +128,12 @@ export default function Analytics() {
         percent: item.totalCount > 0 ? Math.round((item.correctCount / item.totalCount) * 100) : 0,
         label: item.mode,
         subject: item.subjectName,
-        date: new Date(item.createdAt).toLocaleDateString('vi-VN', {
+        date: new Date(item.createdAt).toLocaleDateString(lang === 'en' ? 'en-US' : 'vi-VN', {
           day: '2-digit',
           month: '2-digit',
         }),
       }));
-  }, [examHistory]);
+  }, [examHistory, lang]);
 
   const handleConfirmClear = async () => {
     setClearing(true);
@@ -148,9 +151,11 @@ export default function Analytics() {
       <div className="flex-between mb-4 sticky-bar">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <button className="btn btn-secondary" onClick={() => navigate('/')}>
-            <ArrowLeft size={18} /> Quay lại
+            <ArrowLeft size={18} /> {t('Quay lại', 'Back')}
           </button>
-          <div style={{ fontWeight: 800, fontSize: '1.1rem' }}>Lịch sử & Thống kê</div>
+          <div style={{ fontWeight: 800, fontSize: '1.1rem' }}>
+            {t('Lịch sử & Thống kê', 'History & Stats')}
+          </div>
         </div>
 
         {examHistory.length > 0 && (
@@ -159,7 +164,7 @@ export default function Analytics() {
             className="btn btn-danger-outline btn-sm"
             onClick={() => setConfirmClear(true)}
           >
-            <Trash2 size={15} /> Xóa lịch sử
+            <Trash2 size={15} /> {t('Xóa lịch sử', 'Clear History')}
           </button>
         )}
       </div>
@@ -172,7 +177,7 @@ export default function Analytics() {
           </span>
           <div>
             <div className="kpi-value">{stats.totalAttempts}</div>
-            <div className="kpi-label">Lần làm bài</div>
+            <div className="kpi-label">{t('Lần làm bài', 'Attempts')}</div>
           </div>
         </div>
 
@@ -182,7 +187,7 @@ export default function Analytics() {
           </span>
           <div>
             <div className="kpi-value">{stats.avgPercent}%</div>
-            <div className="kpi-label">Điểm trung bình</div>
+            <div className="kpi-label">{t('Điểm trung bình', 'Avg Score')}</div>
           </div>
         </div>
 
@@ -192,7 +197,7 @@ export default function Analytics() {
           </span>
           <div>
             <div className="kpi-value">{stats.totalQuestions}</div>
-            <div className="kpi-label">Câu đã luyện</div>
+            <div className="kpi-label">{t('Câu đã luyện', 'Questions Practiced')}</div>
           </div>
         </div>
 
@@ -202,7 +207,7 @@ export default function Analytics() {
           </span>
           <div>
             <div className="kpi-value">{stats.activeDays}</div>
-            <div className="kpi-label">Ngày hoạt động</div>
+            <div className="kpi-label">{t('Ngày hoạt động', 'Active Days')}</div>
           </div>
         </div>
       </div>
@@ -212,16 +217,16 @@ export default function Analytics() {
         <section className="card" style={{ marginBottom: 0 }}>
           <div className="flex-between mb-4">
             <h2 style={{ fontSize: '1.05rem', fontWeight: 800 }}>
-              Tần suất luyện tập (12 tuần gần đây)
+              {t('Tần suất luyện tập (12 tuần gần đây)', 'Practice Frequency (Last 12 Weeks)')}
             </h2>
             <div className="heatmap-legend">
-              <span>Ít</span>
+              <span>{t('Ít', 'Less')}</span>
               <span className="heatmap-cell level-0" />
               <span className="heatmap-cell level-1" />
               <span className="heatmap-cell level-2" />
               <span className="heatmap-cell level-3" />
               <span className="heatmap-cell level-4" />
-              <span>Nhiều</span>
+              <span>{t('Nhiều', 'More')}</span>
             </div>
           </div>
 
@@ -233,7 +238,10 @@ export default function Analytics() {
                     <div
                       key={day.key}
                       className={`heatmap-cell level-${day.level}`}
-                      title={`${day.label}: ${day.count} lần làm bài`}
+                      title={t(
+                        `${day.label}: ${day.count} lần làm bài`,
+                        `${day.label}: ${day.count} attempt(s)`
+                      )}
                     />
                   ))}
                 </div>
@@ -244,12 +252,15 @@ export default function Analytics() {
 
         <section className="card" style={{ marginBottom: 0 }}>
           <h2 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '1rem' }}>
-            Điểm số 10 lần gần nhất (%)
+            {t('Điểm số 10 lần gần nhất (%)', 'Last 10 Scores (%)')}
           </h2>
 
           {recentChartData.length === 0 ? (
             <div className="text-center text-muted" style={{ padding: '2.5rem 0' }}>
-              Chưa có dữ liệu điểm số. Hãy hoàn thành một bài luyện tập!
+              {t(
+                'Chưa có dữ liệu điểm số. Hãy hoàn thành một bài luyện tập!',
+                'No score data yet. Complete a practice exam!'
+              )}
             </div>
           ) : (
             <div className="score-bar-chart">
@@ -277,12 +288,12 @@ export default function Analytics() {
       {/* History List */}
       <section className="card">
         <h2 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '1rem' }}>
-          Chi tiết các lần làm bài
+          {t('Chi tiết các lần làm bài', 'Attempt Details')}
         </h2>
 
         {examHistory.length === 0 ? (
           <div className="text-center text-muted" style={{ padding: '2rem 0' }}>
-            Chưa có lịch sử làm bài nào được ghi nhận.
+            {t('Chưa có lịch sử làm bài nào được ghi nhận.', 'No exam history recorded yet.')}
           </div>
         ) : (
           <div className="history-list">
@@ -294,14 +305,14 @@ export default function Analytics() {
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{item.subjectName}</div>
                     <div className="text-muted" style={{ fontSize: '0.84rem', marginTop: '0.15rem' }}>
-                      {item.mode} · {formatDateTime(item.createdAt)}
+                      {item.mode} · {formatDateTime(item.createdAt, lang)}
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
                     {item.durationSeconds !== undefined && (
                       <span className="text-muted" style={{ fontSize: '0.84rem', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                        <Clock size={14} /> {formatDuration(item.durationSeconds)}
+                        <Clock size={14} /> {formatDuration(item.durationSeconds, lang)}
                       </span>
                     )}
                     <span className={`count-pill ${pct < 50 ? 'pill-danger' : ''}`}>
@@ -319,9 +330,12 @@ export default function Analytics() {
         isOpen={confirmClear}
         mode="confirm"
         variant="danger"
-        title="Xác nhận xóa lịch sử"
-        message="Bạn có chắc chắn muốn xóa toàn bộ lịch sử và dữ liệu thống kê làm bài?"
-        confirmLabel="Xóa toàn bộ"
+        title={t('Xác nhận xóa lịch sử', 'Confirm Clear History')}
+        message={t(
+          'Bạn có chắc chắn muốn xóa toàn bộ lịch sử và dữ liệu thống kê làm bài?',
+          'Are you sure you want to delete all exam history and statistics?'
+        )}
+        confirmLabel={t('Xóa toàn bộ', 'Clear All')}
         loading={clearing}
         onConfirm={handleConfirmClear}
         onClose={() => setConfirmClear(false)}
@@ -331,8 +345,11 @@ export default function Analytics() {
         isOpen={clearedPopup}
         mode="status"
         variant="success"
-        title="Đã xóa lịch sử"
-        message="Toàn bộ lịch sử làm bài đã được xóa thành công."
+        title={t('Đã xóa lịch sử', 'History Cleared')}
+        message={t(
+          'Toàn bộ lịch sử làm bài đã được xóa thành công.',
+          'All exam history has been cleared successfully.'
+        )}
         onClose={() => setClearedPopup(false)}
       />
     </div>

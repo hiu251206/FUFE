@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useSubject } from '../contexts/SubjectContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { useNavigationGuard } from '../contexts/NavigationGuardContext';
 import QuestionCard from '../components/exam/QuestionCard';
 import QuestionNavSidebar from '../components/exam/QuestionNavSidebar';
@@ -21,13 +22,20 @@ export default function UntimedPractice() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const startedAtRef = useRef(0);
+  const { t } = useLanguage();
   const { setGuard, requestExit } = useNavigationGuard();
 
   useEffect(() => {
     const active = !loading && questionsData && questionsData.length > 0 && !isSubmitted;
-    setGuard(active, 'Bạn chưa hoàn thành bài kiểm tra. Nếu thoát, kết quả đang làm sẽ không được lưu. Bạn có chắc muốn thoát không?');
+    setGuard(
+      active,
+      t(
+        'Bạn chưa hoàn thành bài kiểm tra. Nếu thoát, kết quả đang làm sẽ không được lưu. Bạn có chắc muốn thoát không?',
+        'You have not finished the exam. If you exit, your current progress will be lost. Are you sure you want to exit?'
+      )
+    );
     return () => setGuard(false);
-  }, [loading, questionsData, isSubmitted, setGuard]);
+  }, [loading, questionsData, isSubmitted, setGuard, t]);
 
   const handleAnswerChange = (index, answers) => {
     if (!startedAtRef.current) startedAtRef.current = Date.now();
@@ -35,11 +43,15 @@ export default function UntimedPractice() {
   };
 
   if (loading) {
-    return <div className="text-center">Đang tải câu hỏi...</div>;
+    return <div className="text-center">{t('Đang tải câu hỏi...', 'Loading questions...')}</div>;
   }
 
   if (!questionsData || questionsData.length === 0) {
-    return <div className="text-center">Không có dữ liệu câu hỏi cho môn học này.</div>;
+    return (
+      <div className="text-center">
+        {t('Không có dữ liệu câu hỏi cho môn học này.', 'No questions available for this subject.')}
+      </div>
+    );
   }
 
   const answeredCount = Object.keys(userAnswers).filter((k) => userAnswers[k].length > 0).length;
@@ -98,15 +110,15 @@ export default function UntimedPractice() {
         <div className="main-content">
           <div className="flex-between mb-4 sticky-bar">
             <button className="btn btn-secondary" onClick={() => requestExit(() => navigate('/'))}>
-              <ArrowLeft size={20} /> Quay lại
+              <ArrowLeft size={20} /> {t('Quay lại', 'Back')}
             </button>
 
             <span className="count-pill" style={{ fontSize: '1rem', padding: '0.35rem 1rem' }}>
-              Luyện Không Giới Hạn
+              {t('Luyện Không Giới Hạn', 'Untimed Practice')}
             </span>
 
             <button className="btn" onClick={handleSubmitClick}>
-              Nộp Bài
+              {t('Nộp Bài', 'Submit Exam')}
             </button>
           </div>
 
@@ -134,7 +146,7 @@ export default function UntimedPractice() {
               onClick={handleSubmitClick}
               style={{ fontSize: '1.2rem', padding: '1rem 3rem' }}
             >
-              Nộp Bài
+              {t('Nộp Bài', 'Submit Exam')}
             </button>
           </div>
         </div>
@@ -144,10 +156,13 @@ export default function UntimedPractice() {
         isOpen={confirmSubmitOpen}
         mode="confirm"
         variant="danger"
-        title="Còn câu chưa hoàn thành"
-        message={`Bạn còn ${unansweredCount} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`}
-        confirmLabel="Vẫn nộp bài"
-        cancelLabel="Làm tiếp"
+        title={t('Còn câu chưa hoàn thành', 'Unanswered Questions')}
+        message={t(
+          `Bạn còn ${unansweredCount} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?`,
+          `You have ${unansweredCount} unanswered question(s). Are you sure you want to submit?`
+        )}
+        confirmLabel={t('Vẫn nộp bài', 'Submit Anyway')}
+        cancelLabel={t('Làm tiếp', 'Keep Working')}
         onConfirm={finalizeSubmit}
         onClose={() => setConfirmSubmitOpen(false)}
       />
